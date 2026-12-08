@@ -66,7 +66,7 @@ function line(ctx, x1, y1, x2, y2, { stroke = '#cbd5e1', sw = 2 } = {}) {
   ctx.parts.push(`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${stroke}" stroke-width="${sw}"/>`);
 }
 
-function text(ctx, x, y, value, { size = 30, fill = '#111827', weight = 'normal', family = SERIF, anchor = 'start', italic = false } = {}) {
+function text(ctx, x, y, value, { size = 30, fill = '#000000', weight = 'normal', family = SERIF, anchor = 'start', italic = false } = {}) {
   ctx.parts.push(`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-family="${family}" font-size="${size}" font-weight="${weight}" fill="${fill}" text-anchor="${anchor}"${italic ? ' font-style="italic"' : ''}>${esc(value)}</text>`);
 }
 
@@ -74,28 +74,28 @@ function blockBand(ctx, block, theme) {
   const titleLines = wrapLines(block.title, CONTENT_W - 120, 56, SERIF);
   const subtitleLines = block.subtitle ? wrapLines(block.subtitle, CONTENT_W - 120, 28, SANS) : [];
   const height = 70 + titleLines.length * 68 + (subtitleLines.length ? 20 + subtitleLines.length * 40 : 0);
-  rect(ctx, 0, ctx.y, W, height, { fill: theme.band });
   let ty = ctx.y + 88;
   for (const lineText of titleLines) {
-    text(ctx, W / 2, ty, lineText, { size: 56, weight: 'bold', fill: '#ffffff', anchor: 'middle' });
+    text(ctx, W / 2, ty, lineText, { size: 56, weight: 'bold', fill: '#000000', anchor: 'middle' });
     ty += 68;
   }
   for (const lineText of subtitleLines) {
     ty += 28;
-    text(ctx, W / 2, ty, lineText, { size: 28, fill: '#e8edf5', family: SANS, anchor: 'middle' });
+    text(ctx, W / 2, ty, lineText, { size: 28, fill: '#000000', family: SANS, anchor: 'middle' });
     ty += 12;
   }
+  line(ctx, 0, ctx.y + height, W, ctx.y + height, { stroke: '#000000', sw: 2 });
   ctx.y += height;
 }
 
 function blockNav(ctx, block, theme) {
   const height = 76;
-  rect(ctx, 0, ctx.y, W, height, { fill: theme.accent });
   let x = PAD;
   for (const label of block.links) {
-    text(ctx, x, ctx.y + 48, label, { size: 30, fill: '#ffffff', family: SANS });
+    text(ctx, x, ctx.y + 48, label, { size: 30, fill: '#000000', family: SANS });
     x += Math.max(150, label.length * 20 + 80);
   }
+  line(ctx, 0, ctx.y + height, W, ctx.y + height, { stroke: '#000000', sw: 2 });
   ctx.y += height + 30;
 }
 
@@ -104,7 +104,7 @@ function blockHeading(ctx, block) {
   const lines = wrapLines(block.text, CONTENT_W, size, SERIF);
   ctx.y += 16;
   for (const lineText of lines) {
-    text(ctx, PAD, ctx.y + size, lineText, { size, weight: 'bold', fill: '#111827' });
+    text(ctx, PAD, ctx.y + size, lineText, { size, weight: 'bold', fill: '#000000' });
     ctx.y += Math.round(size * 1.35);
   }
   ctx.y += 10;
@@ -114,7 +114,7 @@ function blockParagraph(ctx, block) {
   const size = block.size || 30;
   const lines = wrapLines(block.text, CONTENT_W, size, SERIF);
   for (const lineText of lines) {
-    text(ctx, PAD, ctx.y + size, lineText, { size, fill: '#1f2937' });
+    text(ctx, PAD, ctx.y + size, lineText, { size, fill: '#000000' });
     ctx.y += Math.round(size * 1.55);
   }
   ctx.y += 14;
@@ -125,8 +125,8 @@ function blockBullets(ctx, block) {
   for (const item of block.items) {
     const lines = wrapLines(item, CONTENT_W - 46, size, SERIF);
     lines.forEach((lineText, index) => {
-      if (index === 0) text(ctx, PAD + 6, ctx.y + size, '\u2022', { size, fill: '#1f2937' });
-      text(ctx, PAD + 42, ctx.y + size, lineText, { size, fill: '#1f2937' });
+      if (index === 0) text(ctx, PAD + 6, ctx.y + size, '\u2022', { size, fill: '#000000' });
+      text(ctx, PAD + 42, ctx.y + size, lineText, { size, fill: '#000000' });
       ctx.y += Math.round(size * 1.5);
     });
     ctx.y += 8;
@@ -141,30 +141,30 @@ function blockField(ctx, block, theme) {
   const boxX = PAD + 360;
   const boxW = Math.min(CONTENT_W - 360, 760);
   if (input === 'radio' || input === 'checkbox') {
-    text(ctx, PAD, ctx.y + size, label, { size, fill: '#1f2937' });
+    text(ctx, PAD, ctx.y + size, label, { size, fill: '#000000' });
     let x = PAD + 360;
     for (const option of block.options || []) {
       const selected = option === block.value;
       if (input === 'radio') {
-        ctx.parts.push(`<circle cx="${x + 14}" cy="${ctx.y + size - 9}" r="12" fill="#ffffff" stroke="${selected ? theme.accent : '#6b7280'}" stroke-width="2.5"/>`);
-        if (selected) ctx.parts.push(`<circle cx="${x + 14}" cy="${ctx.y + size - 9}" r="6" fill="${theme.accent}"/>`);
+        ctx.parts.push(`<circle cx="${x + 14}" cy="${ctx.y + size - 9}" r="12" fill="#ffffff" stroke="${selected ? '#000000' : '#6b7280'}" stroke-width="2.5"/>`);
+        if (selected) ctx.parts.push(`<circle cx="${x + 14}" cy="${ctx.y + size - 9}" r="6" fill="#000000"/>`);
       } else {
-        rect(ctx, x, ctx.y + size - 22, 22, 22, { fill: selected ? theme.accent : '#ffffff', stroke: selected ? theme.accent : '#6b7280', sw: 2.5, rx: 4 });
+        rect(ctx, x, ctx.y + size - 22, 22, 22, { fill: selected ? '#000000' : '#ffffff', stroke: selected ? '#000000' : '#6b7280', sw: 2.5, rx: 4 });
         if (selected) text(ctx, x + 4, ctx.y + size - 5, '\u2713', { size: 22, fill: '#ffffff', family: SANS });
       }
-      text(ctx, x + 34, ctx.y + size, option, { size, fill: '#1f2937' });
+      text(ctx, x + 34, ctx.y + size, option, { size, fill: '#000000' });
       x += 34 + option.length * 15 + 60;
     }
     ctx.y += Math.round(size * 2);
     return;
   }
-  text(ctx, PAD, ctx.y + size, label, { size, fill: '#1f2937' });
+  text(ctx, PAD, ctx.y + size, label, { size, fill: '#000000' });
   const boxH = input === 'textarea' ? 150 : 56;
   rect(ctx, boxX, ctx.y, boxW, boxH, { fill: '#ffffff', stroke: '#9ca3af', sw: 2, rx: 6 });
   if (block.value) {
     const shown = input === 'password' ? '\u2022'.repeat(String(block.value).length) : block.value;
     const valueLines = wrapLines(shown, boxW - 30, size, SANS).slice(0, input === 'textarea' ? 4 : 1);
-    valueLines.forEach((lineText, index) => text(ctx, boxX + 16, ctx.y + size + 9 + index * 36, lineText, { size, fill: '#111827', family: SANS }));
+    valueLines.forEach((lineText, index) => text(ctx, boxX + 16, ctx.y + size + 9 + index * 36, lineText, { size, fill: '#000000', family: SANS }));
   }
   if (input === 'select') {
     ctx.parts.push(`<path d="M ${boxX + boxW - 34} ${ctx.y + 24} l 12 12 l 12 -12" fill="none" stroke="#4b5563" stroke-width="3"/>`);
@@ -176,8 +176,8 @@ function blockButtons(ctx, block, theme) {
   let x = PAD;
   for (const label of block.labels) {
     const w = Math.max(150, label.length * 16 + 60);
-    rect(ctx, x, ctx.y, w, 58, { fill: '#e5e7eb', stroke: '#9ca3af', sw: 2, rx: 8 });
-    text(ctx, x + w / 2, ctx.y + 38, label, { size: 28, fill: '#111827', family: SANS, anchor: 'middle' });
+    rect(ctx, x, ctx.y, w, 58, { fill: '#ffffff', stroke: '#000000', sw: 2, rx: 8 });
+    text(ctx, x + w / 2, ctx.y + 38, label, { size: 28, fill: '#000000', family: SANS, anchor: 'middle' });
     x += w + 24;
   }
   ctx.y += 58 + 26;
@@ -197,10 +197,7 @@ function blockImage(ctx, block, theme) {
   const height = block.height || 320;
   const width = Math.min(CONTENT_W, 1160);
   const x = PAD + (CONTENT_W - width) / 2;
-  rect(ctx, x, ctx.y, width, height, { fill: theme.soft, stroke: '#c7d2e0', sw: 2, rx: 8 });
-  ctx.parts.push(`<circle cx="${x + width * 0.72}" cy="${ctx.y + height * 0.34}" r="${height * 0.26}" fill="${theme.accent}" opacity="0.35"/>`);
-  ctx.parts.push(`<circle cx="${x + width * 0.28}" cy="${ctx.y + height * 0.72}" r="${height * 0.3}" fill="${theme.band}" opacity="0.18"/>`);
-  ctx.parts.push(`<path d="M ${x} ${ctx.y + height * 0.82} Q ${x + width * 0.25} ${ctx.y + height * 0.5} ${x + width * 0.5} ${ctx.y + height * 0.82} T ${x + width} ${ctx.y + height * 0.66} V ${ctx.y + height} H ${x} Z" fill="${theme.band}" opacity="0.22"/>`);
+  rect(ctx, x, ctx.y, width, height, { fill: '#ffffff', stroke: '#000000', sw: 2, rx: 8 });
   ctx.y += height + 30;
 }
 
@@ -210,27 +207,25 @@ function blockTable(ctx, block, theme) {
   const cols = Math.max(headers.length, 1);
   const colW = CONTENT_W / cols;
   const rowH = 54;
-  rect(ctx, PAD, ctx.y, CONTENT_W, rowH, { fill: theme.band });
   headers.forEach((header, index) => {
-    text(ctx, PAD + index * colW + 16, ctx.y + 37, header, { size: 28, fill: '#ffffff', family: SANS, weight: 'bold' });
+    text(ctx, PAD + index * colW + 16, ctx.y + 37, header, { size: 28, fill: '#000000', family: SANS, weight: 'bold' });
   });
   let y = ctx.y + rowH;
-  rows.forEach((row, rowIndex) => {
-    if (rowIndex % 2 === 1) rect(ctx, PAD, y, CONTENT_W, rowH, { fill: '#f3f4f6' });
+  rows.forEach((row) => {
     for (let index = 0; index < cols; index += 1) {
       const value = String(row[index] ?? '');
-      text(ctx, PAD + index * colW + 16, y + 37, value, { size: 26, fill: '#1f2937', family: SANS });
+      text(ctx, PAD + index * colW + 16, y + 37, value, { size: 26, fill: '#000000', family: SANS });
     }
     y += rowH;
   });
-  for (let index = 0; index <= rows.length + 1; index += 1) line(ctx, PAD, ctx.y + index * rowH, PAD + CONTENT_W, ctx.y + index * rowH);
-  for (let index = 0; index <= cols; index += 1) line(ctx, PAD + index * colW, ctx.y, PAD + index * colW, y);
+  for (let index = 0; index <= rows.length + 1; index += 1) line(ctx, PAD, ctx.y + index * rowH, PAD + CONTENT_W, ctx.y + index * rowH, { stroke: '#000000', sw: 1.5 });
+  for (let index = 0; index <= cols; index += 1) line(ctx, PAD + index * colW, ctx.y, PAD + index * colW, y, { stroke: '#000000', sw: 1.5 });
   ctx.y = y + 30;
 }
 
 function blockFooter(ctx, block) {
   ctx.y += 26;
-  text(ctx, W / 2, ctx.y, block.text, { size: 26, fill: '#4b5563', family: SERIF, anchor: 'middle' });
+  text(ctx, W / 2, ctx.y, block.text, { size: 26, fill: '#000000', family: SERIF, anchor: 'middle' });
   ctx.y += 40;
 }
 
@@ -381,7 +376,7 @@ export function buildProgramScreens(program, profile, rng, generation) {
       ], theme, '/index.html')];
     }
     case 4: {
-      const date = generation.profile.generationDate;
+      const date = generation.displayDate || generation.profile.generationDate;
       const hour = date.getHours();
       const greeting = hour < 12 ? generation.greetings.morning : hour < 17 ? generation.greetings.afternoon : generation.greetings.evening;
       return [browser(rng, [

@@ -34,6 +34,16 @@ function escapeHtml(value) {
     .replaceAll("'", '&#39;');
 }
 
+function makeDisplayDate(rng) {
+  const today = new Date();
+  const oneMonthAgo = new Date(today.getFullYear(), today.getMonth() - 1, today.getDate());
+  const offsetDays = Math.floor(rng() * 8);
+  const hour = 8 + Math.floor(rng() * 11);
+  const minute = Math.floor(rng() * 60);
+  const second = Math.floor(rng() * 60);
+  return new Date(oneMonthAgo.getFullYear(), oneMonthAgo.getMonth(), oneMonthAgo.getDate() + offsetDays, hour, minute, second);
+}
+
 function makeGeneration(profile) {
   const seed = createSeed();
   const rng = createRng(seed);
@@ -67,6 +77,7 @@ function makeGeneration(profile) {
     greetings,
     randomOutputLabel: randomLabel,
     generationId,
+    displayDate: makeDisplayDate(rng),
     programs,
   };
 }
