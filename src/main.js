@@ -1,9 +1,9 @@
-import catalog from './data/catalog.json';
-import './styles.css';
 import { createSeed, createRng, makeProgramVariation, randomGreeting, randomOutputLabel } from './core/variation.js';
 import { collectProfile, personalizeFile } from './core/placeholders.js';
 import { makeWordDocument } from './core/generate-docx.js';
 import { makeSourceZip } from './core/generate-zip.js';
+
+const catalog = await (await fetch(new URL('./data/catalog.json', import.meta.url))).json();
 
 const form = document.querySelector('#record-form');
 const emptyState = document.querySelector('#empty-state');
