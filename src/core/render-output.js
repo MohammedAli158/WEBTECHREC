@@ -294,8 +294,8 @@ function terminal(lines) {
 }
 
 function sampleStudents(profile, rng) {
-  const rows = profile.students.map((student) => ({ name: student.name, roll: student.roll }));
-  if (rows.length < 3) rows.push({ name: `${pick(rng, BANKS.firstNames)} ${pick(rng, BANKS.lastNames)}`, roll: `1604-24-733-${Math.floor(rng() * 900) + 100}` });
+  const rows = profile.students.map((student) => ({ name: student.name, roll: student.roll, subject: student.subject || profile.subject }));
+  if (rows.length < 3) rows.push({ name: `${pick(rng, BANKS.firstNames)} ${pick(rng, BANKS.lastNames)}`, roll: `1604-24-733-${Math.floor(rng() * 900) + 100}`, subject: profile.subject });
   return rows;
 }
 
@@ -443,7 +443,7 @@ export function buildProgramScreens(program, profile, rng, generation) {
       ], theme, `/login?name=${encodeURIComponent(firstName)}`)];
     }
     case 9: {
-      const rows = students.map((student, index) => [index + 1, student.name, student.roll, profile.subject]);
+        const rows = students.map((student, index) => [index + 1, student.name, student.roll, student.subject || profile.subject]);
       return [browser(rng, [
         { type: 'band', title: 'MVC Architecture with Express and EJS', subtitle: org },
         { type: 'heading', text: pick(rng, ['Sample Records', 'Student Memo', 'Registered Students']), level: 2 },

@@ -154,7 +154,7 @@ export const BANKS = {
   technologies: ['HTML', 'CSS', 'JavaScript', 'Bootstrap', 'Node.js', 'Express', 'React', 'MongoDB', 'REST APIs', 'Responsive Design', 'Flexbox', 'Semantic Markup'],
   hobbies: ['Reading', 'Sports', 'Music', 'Photography', 'Travelling', 'Coding', 'Painting', 'Cycling', 'Chess', 'Gardening', 'Writing', 'Sketching'],
   departments: ['CSE', 'IT', 'ECE', 'EEE', 'Mechanical', 'Civil', 'AI & DS'],
-  cities: [['Hyderabad', 'Telangana'], ['Chennai', 'Tamil Nadu'], ['Pune', 'Maharashtra'], ['Mumbai', 'Maharashtra'], ['Kolkata', 'West Bengal'], ['Jaipur', 'Rajasthan'], ['Kochi', 'Kerala']],
+  cities: [['Hyderabad', 'Telangana']],
   campusParagraphs: [
     'The institute offers undergraduate and postgraduate programmes in engineering and technology. The campus includes modern laboratories, a central library, computing facilities and sports grounds for students.',
     'Students learn in well-equipped classrooms supported by digital resources, experienced faculty and active research groups across several departments.',
