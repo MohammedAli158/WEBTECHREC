@@ -371,7 +371,7 @@ export function buildProgramScreens(program, profile, rng, generation) {
         { type: 'heading', text: 'Student Registration Form', level: 1 },
         { type: 'field', label: 'Name:', value: profile.fullName, input: 'text' },
         { type: 'field', label: 'Password:', value: profile.demoPassword, input: 'password' },
-        { type: 'field', label: 'Gender:', value: pick(rng, ['Male', 'Female']), input: 'radio', options: ['Male', 'Female'] },
+        { type: 'field', label: 'Gender:', value: profile.gender, input: 'radio', options: ['Male', 'Female'] },
         { type: 'field', label: 'Branch:', value: branch, input: 'select' },
         { type: 'paragraph', text: 'Languages Known:' },
         { type: 'bullets', items: languages, size: 28 },

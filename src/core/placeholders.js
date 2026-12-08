@@ -77,6 +77,7 @@ export function collectProfile(formData) {
     firstName: fullName.split(/\s+/)[0] || 'Student',
     rollNumber,
     branch: get('branch'),
+    gender: get('gender'),
     semester: get('semester', 'Not specified'),
     academicYear: get('academicYear', `${year}–${year + 1}`),
     college: get('college'),
@@ -210,6 +211,17 @@ export function personalizeFile(file, profile, rng, greetings) {
   if (file.extension === '.html') content = varyMarkupText(content, rng);
   else if (file.extension === '.md') content = varyQuotedStrings(content, rng).split('\n').map((line) => (line.trim().startsWith('```') || /^\s{4,}/.test(line) ? line : (hasHumanText(line) ? varyText(line, rng) : line))).join('\n');
   else if (['.js', '.jsx', '.ejs'].includes(file.extension)) content = varyQuotedStrings(content, rng);
+
+  // Reflect the gender entered in the form on the registration form's radio buttons.
+  if (file._programNumber === 3 && file.path === 'index.html') {
+    const gender = String(profile.gender || '').toLowerCase();
+    if (gender === 'male' || gender === 'female') {
+      content = content.replace(
+        new RegExp(`(<input[^>]*name=["']gender["'][^>]*value=["']${gender}["'][^>]*)>`, 'i'),
+        '$1 checked>',
+      );
+    }
+  }
 
   return content;
 }
