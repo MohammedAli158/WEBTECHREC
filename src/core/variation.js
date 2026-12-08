@@ -109,10 +109,11 @@ export function makeProgramVariation(program, rng, profile) {
     'The main features were demonstrated successfully with the values included in this copy.',
     'The output provided a practical check of the concepts used in this exercise.'
   ];
+  const subjectLabel = profile.subject || profile.branch || 'the subject';
   const conclusions = [
-    `This exercise strengthened the practical understanding of ${profile.subject} concepts and their implementation.`,
-    `The task provided hands-on practice with the tools and techniques involved in ${profile.subject}.`,
-    `The completed work connected the theoretical ideas in ${profile.subject} with a working example.`
+    `This exercise strengthened the practical understanding of ${subjectLabel} concepts and their implementation.`,
+    `The task provided hands-on practice with the tools and techniques involved in ${subjectLabel}.`,
+    `The completed work connected the theoretical ideas in ${subjectLabel} with a working example.`
   ];
   return {
     ...program,
@@ -140,20 +141,13 @@ export function randomOutputLabel(rng) {
   return pick(['Sample run value', 'Generated example value', 'Lucky number for this copy', 'Random value in this generation'], rng);
 }
 
-function numberBetween(rng, min, max) {
-  return min + Math.floor(rng() * (max - min + 1));
-}
-
 // Content banks used both for the generated source files and the rendered
-// output screenshots so both stay semantically consistent but fresh.
+// output screenshots. Student names, roll numbers and subjects are never
+// generated here — they always come from the user's form input.
 export const BANKS = {
-  firstNames: ['Aarav', 'Ishita', 'Rahul', 'Sana', 'Vikram', 'Meera', 'Arjun', 'Fatima', 'Karan', 'Neha', 'Aditya', 'Priya', 'Rohan', 'Ananya', 'Imran', 'Divya', 'Kabir', 'Sneha', 'Farhan', 'Riya'],
-  lastNames: ['Sharma', 'Verma', 'Nair', 'Khan', 'Reddy', 'Iyer', 'Patel', 'Sheikh', 'Gupta', 'Joshi', 'Rao', 'Mehta', 'Das', 'Pillai', 'Ansari', 'Chowdhury'],
-  sampleNames: ['Aarav Sharma', 'Ishita Verma', 'Rahul Nair', 'Sana Khan', 'Vikram Reddy', 'Meera Iyer', 'Arjun Patel', 'Fatima Sheikh', 'Karan Gupta', 'Neha Joshi', 'Aditya Rao', 'Priya Menon'],
   courses: ['Computer Science', 'Information Technology', 'Electronics and Communication', 'Electrical Engineering', 'Mechanical Engineering', 'Civil Engineering', 'Artificial Intelligence', 'Data Science'],
   technologies: ['HTML', 'CSS', 'JavaScript', 'Bootstrap', 'Node.js', 'Express', 'React', 'MongoDB', 'REST APIs', 'Responsive Design', 'Flexbox', 'Semantic Markup'],
   hobbies: ['Reading', 'Sports', 'Music', 'Photography', 'Travelling', 'Coding', 'Painting', 'Cycling', 'Chess', 'Gardening', 'Writing', 'Sketching'],
-  departments: ['CSE', 'IT', 'ECE', 'EEE', 'Mechanical', 'Civil', 'AI & DS'],
   cities: [
   ["Hyderabad", "Telangana"],
   ["hyderabad", "telangana"],
@@ -209,41 +203,17 @@ export const BANKS = {
   ],
   featureLabels: ['Structured layout', 'External stylesheet', 'Responsive design', 'Flexible grid system', 'Reusable styling', 'Clean typography', 'Consistent spacing', 'Accessible markup'],
   footerNotes: ['{org}'],
-  suspiciousSources: ['Abdul', 'Sehkan', 'Alisha'],
 };
-
-function randomPersonName(rng, exclude = []) {
-  for (let attempt = 0; attempt < 12; attempt += 1) {
-    const name = `${pick(BANKS.firstNames, rng)} ${pick(BANKS.lastNames, rng)}`;
-    if (!exclude.includes(name)) return name;
-  }
-  return `${pick(BANKS.firstNames, rng)} ${pick(BANKS.lastNames, rng)}`;
-}
-
-function randomRollNumber(rng) {
-  return `1604-${numberBetween(rng, 22, 26)}-${numberBetween(rng, 700, 799)}-${String(numberBetween(rng, 100, 999))}`;
-}
 
 function randomCity(rng) {
   const [city, state] = pick(BANKS.cities, rng);
   return { city, state };
 }
 
-// Fill the sample/demo values with fresh content whenever the user left the
-// pre-filled defaults untouched. Real user input is always preserved.
+// Refresh sample/demo wording whenever the user left the pre-filled defaults
+// untouched. Real user input is always preserved. Names, roll numbers and
+// subjects are never generated here — they come from the form only.
 export function randomizeProfile(profile, rng) {
-  const used = [profile.fullName];
-  if (profile.students[1].name === 'Participant Two') {
-    profile.students[1].name = randomPersonName(rng, used);
-    used.push(profile.students[1].name);
-  }
-  if (profile.students[1].roll === 'SAMPLE-ROLL-02') profile.students[1].roll = randomRollNumber(rng);
-  if (profile.students[2].name === 'Participant Three') {
-    profile.students[2].name = randomPersonName(rng, used);
-    used.push(profile.students[2].name);
-  }
-  if (profile.students[2].roll === 'SAMPLE-ROLL-03') profile.students[2].roll = randomRollNumber(rng);
-
   if (profile.projectTitle === 'Web Technologies Demonstration') {
     profile.projectTitle = pick([
       'Web Technologies Demonstration',

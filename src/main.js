@@ -34,6 +34,26 @@ function escapeHtml(value) {
     .replaceAll("'", '&#39;');
 }
 
+// Every student row is entered by the user; nothing here is prefilled.
+const TOTAL_STUDENTS = 6;
+function buildStudentRows() {
+  const container = document.querySelector('#student-rows');
+  if (!container) return;
+  const parts = [];
+  for (let index = 2; index <= TOTAL_STUDENTS; index += 1) {
+    parts.push(`<p class="subsection-label">Student ${index}</p>`);
+    parts.push(
+      `<label class="field"><span>Name</span><input name="student${index}Name" maxlength="80" placeholder="Student ${index} full name" /></label>`,
+      `<label class="field"><span>Roll number</span><input name="student${index}Roll" maxlength="40" placeholder="Roll number" /></label>`,
+      `<label class="field"><span>Subject</span><input name="student${index}Subject" maxlength="80" placeholder="Subject" /></label>`,
+      `<label class="field"><span>Internal marks</span><input name="student${index}Internal" type="number" min="0" max="100" placeholder="0 – 100" /></label>`,
+      `<label class="field"><span>External marks</span><input name="student${index}External" type="number" min="0" max="100" placeholder="0 – 100" /></label>`,
+    );
+  }
+  container.innerHTML = parts.join('');
+}
+buildStudentRows();
+
 function makeDisplayDate(rng) {
   const today = new Date();
   const oneMonthAgo = new Date(today.getFullYear(), today.getMonth() - 1, today.getDate());

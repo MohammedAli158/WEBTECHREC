@@ -67,11 +67,30 @@ export function collectProfile(formData) {
   const rollNumber = get('rollNumber');
   const year = new Date().getFullYear();
   const projectTitle = get('projectTitle', 'Web Technologies Demonstration');
-  const students = [
-    { name: fullName, roll: rollNumber, subject: get('subject', 'Web Technologies') },
-    { name: get('student2Name', 'Participant Two'), roll: get('student2Roll', 'SAMPLE-ROLL-02'), subject: get('student2Subject', 'Web Technologies') },
-    { name: get('student3Name', 'Participant Three'), roll: get('student3Roll', 'SAMPLE-ROLL-03'), subject: get('student3Subject', 'Web Technologies') },
-  ];
+  const subject = get('subject');
+
+  // Only students whose name the user actually typed are included.
+  // Rows with a blank name are dropped entirely.
+  const students = [{
+    name: fullName,
+    roll: rollNumber,
+    subject,
+    internal: get('student1Internal'),
+    external: get('student1External'),
+  }];
+  for (let index = 2; index <= 6; index += 1) {
+    const name = get(`student${index}Name`);
+    if (!name) continue;
+    students.push({
+      name,
+      roll: get(`student${index}Roll`),
+      subject: get(`student${index}Subject`),
+      internal: get(`student${index}Internal`),
+      external: get(`student${index}External`),
+    });
+  }
+
+  const defaultFooter = subject ? `© ${year} ${fullName} · ${subject}` : `© ${year} ${fullName}`;
   const profile = {
     fullName,
     firstName: fullName.split(/\s+/)[0] || 'Student',
@@ -81,7 +100,7 @@ export function collectProfile(formData) {
     semester: get('semester', 'Not specified'),
     academicYear: get('academicYear', `${year}–${year + 1}`),
     college: get('college'),
-    subject: get('subject', 'Web Technologies'),
+    subject,
     subjectCode: get('subjectCode', '—'),
     faculty: get('faculty', '—'),
     submissionDate: get('submissionDate') || new Date().toISOString().slice(0, 10),
@@ -89,7 +108,7 @@ export function collectProfile(formData) {
     phone: get('phone', '0000000000'),
     projectTitle,
     websiteDescription: get('websiteDescription', 'A small academic project demonstrating web technologies.'),
-    footerText: get('footerText', `© ${year} ${fullName} · ${get('subject', 'Web Technologies')}`),
+    footerText: get('footerText', defaultFooter),
     option1: get('option1', 'Computer Science'),
     option2: get('option2', 'Information Technology'),
     item1: get('item1', 'HTML'),
@@ -100,10 +119,10 @@ export function collectProfile(formData) {
     eventText: get('eventText', 'I am exploring interactive web technologies.'),
     students,
     marks: {
-      internal1: get('student1Internal', '36'),
-      external1: get('student1External', '88'),
-      internal2: get('student2Internal', '34'),
-      external2: get('student2External', '82'),
+      internal1: students[0].internal,
+      external1: students[0].external,
+      internal2: students[1]?.internal || '',
+      external2: students[1]?.external || '',
     },
     fileText: {
       initial: get('initialContent', 'Initial content for the Web Technologies file exercise.'),
@@ -143,14 +162,14 @@ export function makePlaceholderMap(profile, rng, filePath = '') {
     PLACEHOLDER_PREFERENCE_1: profile.preference1,
     PLACEHOLDER_PREFERENCE_2: profile.preference2,
     PLACEHOLDER_NAME_1: s[0].name,
-    PLACEHOLDER_NAME_2: s[1].name,
-    PLACEHOLDER_NAME_3: s[2].name,
+    PLACEHOLDER_NAME_2: s[1]?.name || '',
+    PLACEHOLDER_NAME_3: s[2]?.name || '',
     PLACEHOLDER_ROLL_NUMBER_1: s[0].roll,
-    PLACEHOLDER_ROLL_NUMBER_2: s[1].roll,
-    PLACEHOLDER_ROLL_NUMBER_3: s[2].roll,
-    PLACEHOLDER_SUBJECT_1: s[0].subject,
-    PLACEHOLDER_SUBJECT_2: s[1].subject,
-    PLACEHOLDER_SUBJECT_3: s[2].subject,
+    PLACEHOLDER_ROLL_NUMBER_2: s[1]?.roll || '',
+    PLACEHOLDER_ROLL_NUMBER_3: s[2]?.roll || '',
+    PLACEHOLDER_SUBJECT_1: s[0].subject || '',
+    PLACEHOLDER_SUBJECT_2: s[1]?.subject || '',
+    PLACEHOLDER_SUBJECT_3: s[2]?.subject || '',
     PLACEHOLDER_MARKS_1: imarks ? profile.marks.internal1 : (emarks ? profile.marks.external1 : profile.marks.internal1),
     PLACEHOLDER_MARKS_2: imarks ? profile.marks.internal2 : (emarks ? profile.marks.external2 : profile.marks.internal2),
     PLACEHOLDER_INITIAL_CONTENT: profile.fileText.initial,
@@ -163,6 +182,30 @@ export function makePlaceholderMap(profile, rng, filePath = '') {
     PLACEHOLDER_COLLECTION_2: profile.collection2,
   };
   return Object.fromEntries(Object.entries(common).map(([key, value]) => [key, safeInline(value)]));
+}
+
+// The data files and the MVC model are rebuilt from the students the user
+// entered, so unentered rows never appear in the source or the screenshots.
+function buildStudentsJson(profile) {
+  return JSON.stringify(profile.students.map((student, index) => ({
+    id: index + 1,
+    name: student.name,
+    rollNumber: student.roll,
+  })), null, 2);
+}
+
+function buildMarksJson(profile, kind) {
+  return JSON.stringify(profile.students.map((student, index) => ({
+    id: index + 1,
+    rollNumber: student.roll,
+    marks: kind === 'external' ? student.external : student.internal,
+  })), null, 2);
+}
+
+function buildRecordsBlock(profile) {
+  const entries = profile.students.map((student, index) =>
+    `  { id: ${index + 1}, name: ${JSON.stringify(student.name)}, rollNumber: ${JSON.stringify(student.roll)}, subject: ${JSON.stringify(student.subject || '')} }`);
+  return `const records = [\n${entries.join(',\n')}\n];`;
 }
 
 export function personalizeFile(file, profile, rng, greetings) {
@@ -221,6 +264,18 @@ export function personalizeFile(file, profile, rng, greetings) {
         '$1 checked>',
       );
     }
+  }
+
+  // Rebuild the student data sources from the entered students only.
+  // Done last so no wording variation can touch a student's name.
+  if (file._programNumber === 9 && file.path === 'index.js') {
+    content = content.replace(/const records = \[[\s\S]*?\];/, () => buildRecordsBlock(profile));
+  } else if (/students\.json$/i.test(file.path)) {
+    content = buildStudentsJson(profile);
+  } else if (/imarks\.json$/i.test(file.path)) {
+    content = buildMarksJson(profile, 'internal');
+  } else if (/emarks\.json$/i.test(file.path)) {
+    content = buildMarksJson(profile, 'external');
   }
 
   return content;

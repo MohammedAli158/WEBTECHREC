@@ -293,10 +293,11 @@ function terminal(lines) {
   return { kind: 'terminal', lines };
 }
 
-function sampleStudents(profile, rng) {
-  const rows = profile.students.map((student) => ({ name: student.name, roll: student.roll, subject: student.subject || profile.subject }));
-  if (rows.length < 3) rows.push({ name: `${pick(rng, BANKS.firstNames)} ${pick(rng, BANKS.lastNames)}`, roll: `1604-24-733-${Math.floor(rng() * 900) + 100}`, subject: profile.subject });
-  return rows;
+function sampleStudents(profile) {
+  // Only students the user entered appear in the output tables.
+  return profile.students
+    .filter((student) => student.name)
+    .map((student) => ({ name: student.name, roll: student.roll, subject: student.subject || profile.subject || '' }));
 }
 
 export function buildProgramScreens(program, profile, rng, generation) {
@@ -305,18 +306,19 @@ export function buildProgramScreens(program, profile, rng, generation) {
   const year = new Date().getFullYear();
   const footer = profile.footerText || org;
   const firstName = profile.firstName || profile.fullName.split(/\s+/)[0] || 'Student';
-  const branch = profile.branch || pick(rng, BANKS.departments);
+  const branch = profile.branch || '';
   const port = pick(rng, [3000, 5000, 8080, 4173, 8000]);
-  const students = sampleStudents(profile, rng);
+  const students = sampleStudents(profile);
   const city = profile.sampleCity || pick(rng, BANKS.cities)[0];
   const state = profile.sampleState || pick(rng, BANKS.cities)[1];
   const menu = ['Home', 'About Us', 'Contact Us'];
+  const subtitle = [profile.subject, profile.academicYear].filter(Boolean).join(' \u00B7 ');
 
   switch (program.number) {
     case 1: {
       return [
         browser(rng, [
-          { type: 'band', title: org, subtitle: `${profile.subject} \u00B7 ${profile.academicYear}` },
+          { type: 'band', title: org, subtitle },
           { type: 'nav', links: menu },
           { type: 'heading', text: 'Welcome', level: 2 },
           { type: 'paragraph', text: pick(rng, BANKS.campusParagraphs) },
@@ -330,7 +332,7 @@ export function buildProgramScreens(program, profile, rng, generation) {
           { type: 'heading', text: 'Our Vision', level: 2 },
           { type: 'paragraph', text: pick(rng, BANKS.visionParagraphs) },
           { type: 'heading', text: 'Departments', level: 2 },
-          { type: 'paragraph', text: `The institute runs programmes across ${pick(rng, BANKS.departments)}, ${pick(rng, BANKS.departments)} and ${pick(rng, BANKS.departments)}.` },
+          { type: 'paragraph', text: `The institute runs programmes across ${branch} and allied disciplines.` },
           { type: 'image', label: 'campus.jpg', height: 300 },
           { type: 'footer', text: footer },
         ], theme, '/about.html'),
@@ -462,7 +464,7 @@ export function buildProgramScreens(program, profile, rng, generation) {
     }
     case 11: {
       const clicked = Math.floor(rng() * 5) + 1;
-      const list = students.map((student) => `${student.name} - ${pick(rng, BANKS.departments)}`);
+      const list = students.map((student) => `${student.name} - ${branch}`);
       return [browser(rng, [
         { type: 'heading', text: `Welcome, ${pick(rng, ['React Learner', firstName, 'Developer'])}!`, level: 1 },
         { type: 'heading', text: 'Event Example', level: 3 },
@@ -510,7 +512,7 @@ export function buildProgramScreens(program, profile, rng, generation) {
       const rows = students.map((student) => [student.name, pick(rng, ['Project report', 'Assignment notes', 'Lab record', 'Reference material']), 'Edit / Delete']);
       return [browser(rng, [
         { type: 'heading', text: 'MongoDB CRUD Operations with React', level: 1 },
-        { type: 'field', label: 'Title:', value: pick(rng, ['Web Technologies Record', 'Lab Submission', 'Semester Project']), input: 'text' },
+        { type: 'field', label: 'Title:', value: pick(rng, ['Lab Record', 'Lab Submission', 'Semester Project']), input: 'text' },
         { type: 'field', label: 'Description:', value: pick(rng, ['A short note stored using the REST service.', 'Content saved to MongoDB through the API.', 'Sample description for the CRUD example.']), input: 'textarea' },
         { type: 'buttons', labels: ['Add Record'] },
         { type: 'table', headers: ['Title', 'Description', 'Actions'], rows },

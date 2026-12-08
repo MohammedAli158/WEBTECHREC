@@ -33,7 +33,7 @@
               <label class="field"><span>Semester</span><input name="semester" maxlength="20" placeholder="VI" /></label>
               <label class="field"><span>Academic year</span><input name="academicYear" maxlength="30" placeholder="2026–2027" /></label>
               <label class="field full"><span>College / institution <em>*</em></span><input name="college" required maxlength="120" placeholder="College name" /></label>
-              <label class="field"><span>Subject</span><input name="subject" maxlength="80" value="Web Technologies" /></label>
+              <label class="field"><span>Subject</span><input name="subject" maxlength="80" placeholder="e.g. Web Technologies" /></label>
               <label class="field"><span>Subject code</span><input name="subjectCode" maxlength="30" placeholder="Optional" /></label>
               <label class="field"><span>Faculty name</span><input name="faculty" maxlength="80" placeholder="Optional" /></label>
               <label class="field"><span>Submission date</span><input name="submissionDate" type="date" /></label>
@@ -59,17 +59,11 @@
             </div>
           </details>
 
-          <details class="advanced-group">
-            <summary>Sample students & marks <span>＋</span></summary>
+          <details class="advanced-group" open>
+            <summary>Students &amp; marks <span>＋</span></summary>
+            <div class="field-grid details-grid" id="student-rows"></div>
             <div class="field-grid details-grid">
-              <label class="field"><span>Student 2 name</span><input name="student2Name" maxlength="80" value="Participant Two" /></label>
-              <label class="field"><span>Student 2 roll number</span><input name="student2Roll" maxlength="40" value="SAMPLE-ROLL-02" /></label>
-              <label class="field"><span>Student 2 subject</span><input name="student2Subject" maxlength="80" value="Web Technologies" /></label>
-              <label class="field"><span>Student 2 internal</span><input name="student2Internal" type="number" min="0" max="100" value="34" /></label>
-              <label class="field"><span>Student 2 external</span><input name="student2External" type="number" min="0" max="100" value="82" /></label>
-              <label class="field"><span>Student 3 name</span><input name="student3Name" maxlength="80" value="Participant Three" /></label>
-              <label class="field"><span>Student 3 roll number</span><input name="student3Roll" maxlength="40" value="SAMPLE-ROLL-03" /></label>
-              <label class="field"><span>Student 3 subject</span><input name="student3Subject" maxlength="80" value="Web Technologies" /></label>
+              <p class="subsection-label">Your marks</p>
               <label class="field"><span>Your internal marks</span><input name="student1Internal" type="number" min="0" max="100" value="36" /></label>
               <label class="field"><span>Your external marks</span><input name="student1External" type="number" min="0" max="100" value="88" /></label>
             </div>
