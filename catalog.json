@@ -1,0 +1,1041 @@
+{
+  "title": "Web Technologies Laboratory Record",
+  "programs": [
+    {
+      "number": 1,
+      "slug": "01-html-tables",
+      "title": "Static Website Using HTML Tables",
+      "statement": "Develop a static website using HTML Tables.",
+      "aim": "To develop a static website with multiple linked pages, using HTML table tags for the page layout and including an image on every page.",
+      "description": "HTML tables arrange webpage content into rows and columns. In this program, the table is used to organize the header, navigation menu, main content and footer. Hyperlinks connect the Home, About Us and Contact Us pages, and each page contains an image.",
+      "instructions": [
+        "i. Use table tags for layout of the web pages",
+        "ii. Must include enough content and links for other web pages",
+        "iii. Must include an image in each webpage"
+      ],
+      "tags": [
+        "1. <head>",
+        "2. <title>",
+        "3. <body>",
+        "4. <table>",
+        "5. <tr>",
+        "6. <td>",
+        "7. <a>",
+        "8. <center>",
+        "9. <img>",
+        "10. <h1>",
+        "11. <h2>",
+        "12. <p>"
+      ],
+      "steps": [],
+      "files": [
+        {
+          "path": "README.md",
+          "content": "Open `index.html` in a browser. The website has three linked pages and an image on every page. Replace the `PLACEHOLDER` text if required.\n",
+          "extension": ".md"
+        },
+        {
+          "path": "about.html",
+          "content": "<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><title>PLACEHOLDER_TITLE - About</title></head>\n<body>\n<table width=\"100%\" border=\"1\" cellpadding=\"12\" cellspacing=\"0\">\n<tr><td colspan=\"2\"><center><h1>About This Website</h1></center></td></tr>\n<tr><td width=\"20%\"><a href=\"index.html\">Home</a><br><a href=\"about.html\">About</a><br><a href=\"resources.html\">Resources</a></td>\n<td><img src=\"assets/visual.svg\" alt=\"Abstract illustration\" width=\"100%\"><h2>Purpose</h2><p>This page demonstrates a second webpage connected through hyperlinks.</p><p>PLACEHOLDER_DESCRIPTION</p></td></tr>\n<tr><td colspan=\"2\"><center>PLACEHOLDER_FOOTER_TEXT</center></td></tr>\n</table></body></html>\n",
+          "extension": ".html"
+        },
+        {
+          "path": "index.html",
+          "content": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n  <title>PLACEHOLDER_TITLE - Home</title>\n</head>\n<body>\n  <table width=\"100%\" border=\"1\" cellspacing=\"0\" cellpadding=\"12\">\n    <tr><td colspan=\"3\"><center><h1>PLACEHOLDER_TITLE</h1><p>A sample informational website built with HTML tables.</p></center></td></tr>\n    <tr>\n      <td width=\"20%\" valign=\"top\">\n        <h2>Navigation</h2>\n        <p><a href=\"index.html\">Home</a></p>\n        <p><a href=\"about.html\">About</a></p>\n        <p><a href=\"resources.html\">Resources</a></p>\n      </td>\n      <td valign=\"top\">\n        <h2>Welcome</h2>\n        <img src=\"assets/visual.svg\" alt=\"Abstract technology illustration\" width=\"100%\">\n        <p>This page demonstrates a static layout using table, row and cell elements.</p>\n        <p>Explore the linked pages to see additional content and navigation.</p>\n      </td>\n      <td width=\"20%\" valign=\"top\"><h2>Highlights</h2><p>HTML structure</p><p>Navigation links</p><p>Embedded image</p></td>\n    </tr>\n    <tr><td colspan=\"3\"><center><p>PLACEHOLDER_FOOTER_TEXT</p></center></td></tr>\n  </table>\n</body>\n</html>\n",
+          "extension": ".html"
+        },
+        {
+          "path": "resources.html",
+          "content": "<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><title>PLACEHOLDER_TITLE - Resources</title></head>\n<body>\n<table width=\"100%\" border=\"1\" cellpadding=\"12\" cellspacing=\"0\">\n<tr><td colspan=\"2\"><center><h1>Resources</h1></center></td></tr>\n<tr><td width=\"20%\"><a href=\"index.html\">Home</a><br><a href=\"about.html\">About</a><br><a href=\"resources.html\">Resources</a></td>\n<td><img src=\"assets/visual.svg\" alt=\"Abstract illustration\" width=\"100%\"><h2>Learning Links</h2><p><a href=\"https://www.w3schools.com/html/\">HTML reference</a></p><p><a href=\"https://developer.mozilla.org/en-US/docs/Web/HTML\">HTML documentation</a></p></td></tr>\n<tr><td colspan=\"2\"><center>PLACEHOLDER_FOOTER_TEXT</center></td></tr>\n</table></body></html>\n",
+          "extension": ".html"
+        },
+        {
+          "path": "assets/visual.svg",
+          "content": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 360\">\n<defs><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop stop-color=\"#243b55\"/><stop offset=\"1\" stop-color=\"#141e30\"/></linearGradient></defs>\n<rect width=\"800\" height=\"360\" fill=\"url(#g)\"/>\n<circle cx=\"590\" cy=\"110\" r=\"115\" fill=\"#4f8cff\" opacity=\".55\"/>\n<circle cx=\"280\" cy=\"270\" r=\"170\" fill=\"#24c6dc\" opacity=\".28\"/>\n<path d=\"M0 290 Q180 180 360 290 T800 240 V360 H0Z\" fill=\"#101a2b\" opacity=\".7\"/>\n<path d=\"M130 95h210v18H130zm0 38h300v12H130zm0 28h245v12H130z\" fill=\"#fff\" opacity=\".75\"/>\n</svg>",
+          "extension": ".svg"
+        }
+      ],
+      "images": [
+        {
+          "src": "/images/program-01-output-1.jpg",
+          "name": "program-01-output-1.jpg",
+          "width": 1800,
+          "height": 1254
+        },
+        {
+          "src": "/images/program-01-output-2.jpg",
+          "name": "program-01-output-2.jpg",
+          "width": 1800,
+          "height": 1246
+        },
+        {
+          "src": "/images/program-01-output-3.jpg",
+          "name": "program-01-output-3.jpg",
+          "width": 1800,
+          "height": 1210
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "slug": "02-div-css",
+      "title": "Static Website Using DIV and CSS",
+      "statement": "Develop a static website using DIV and CSS.",
+      "aim": "To develop a static website that uses <div> tags for layout and CSS for styling, using all three CSS types: inline, internal and external.",
+      "description": "The HTML <div> tag groups webpage content into sections, while CSS controls its appearance and layout. This program uses external CSS for shared styles, internal CSS for page-specific styles and inline CSS for individual elements.",
+      "instructions": [
+        "a. Use div tags for layout of the web pages",
+        "b. Use CSS for styling",
+        "c. Must include inline, internal and external CSS styles"
+      ],
+      "tags": [
+        "1. <div>",
+        "2. <style>",
+        "3. class attribute",
+        "4. style attribute",
+        "5. id attribute"
+      ],
+      "steps": [],
+      "files": [
+        {
+          "path": "README.md",
+          "content": "Open `index.html` in a browser. The example includes external, internal and inline CSS as required.\n",
+          "extension": ".md"
+        },
+        {
+          "path": "index.html",
+          "content": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>PLACEHOLDER_TITLE - DIV and CSS</title>\n<link rel=\"stylesheet\" href=\"styles.css\">\n<style>\n  .internal-note { color: #176b87; border-left: 4px solid #176b87; padding: 10px; }\n</style>\n</head>\n<body>\n<div class=\"site\">\n  <div class=\"header\"><h1>PLACEHOLDER_TITLE</h1><p>Static website using DIV and CSS</p></div>\n  <div class=\"navigation\"><a href=\"#home\">Home</a><a href=\"#features\">Features</a><a href=\"#contact\">Contact</a></div>\n  <div class=\"content\" id=\"home\">\n    <img src=\"assets/visual.svg\" alt=\"Abstract technology illustration\">\n    <h2>Welcome</h2>\n    <p>This layout uses DIV elements instead of HTML tables.</p>\n    <p class=\"internal-note\">This paragraph is styled using internal CSS.</p>\n    <p style=\"background:#fff2cc;padding:12px;\">This paragraph demonstrates inline CSS.</p>\n  </div>\n  <div class=\"content\" id=\"features\"><h2>Features</h2><div class=\"feature\">Structured layout</div><div class=\"feature\">External stylesheet</div><div class=\"feature\">Responsive design</div></div>\n  <div class=\"footer\" id=\"contact\">PLACEHOLDER_FOOTER_TEXT</div>\n</div>\n</body></html>\n",
+          "extension": ".html"
+        },
+        {
+          "path": "styles.css",
+          "content": "* { box-sizing: border-box; }\nbody { margin: 0; font-family: Arial, sans-serif; background: #eef2f7; color: #182333; }\n.site { max-width: 1000px; margin: 24px auto; background: white; box-shadow: 0 4px 18px #0002; }\n.header { padding: 28px; text-align: center; color: white; background: #1d3557; }\n.navigation { display: flex; gap: 22px; padding: 14px 24px; background: #457b9d; }\n.navigation a { color: white; text-decoration: none; }\n.content { padding: 24px; }\n.content img { display: block; width: 100%; max-height: 240px; object-fit: cover; }\n.feature { display: inline-block; margin: 6px; padding: 16px; background: #e8f1f8; border-radius: 6px; }\n.footer { padding: 18px; text-align: center; background: #1d3557; color: white; }\n",
+          "extension": ".css"
+        },
+        {
+          "path": "assets/visual.svg",
+          "content": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 360\">\n<defs><linearGradient id=\"g\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop stop-color=\"#243b55\"/><stop offset=\"1\" stop-color=\"#141e30\"/></linearGradient></defs>\n<rect width=\"800\" height=\"360\" fill=\"url(#g)\"/>\n<circle cx=\"590\" cy=\"110\" r=\"115\" fill=\"#4f8cff\" opacity=\".55\"/>\n<circle cx=\"280\" cy=\"270\" r=\"170\" fill=\"#24c6dc\" opacity=\".28\"/>\n<path d=\"M0 290 Q180 180 360 290 T800 240 V360 H0Z\" fill=\"#101a2b\" opacity=\".7\"/>\n<path d=\"M130 95h210v18H130zm0 38h300v12H130zm0 28h245v12H130z\" fill=\"#fff\" opacity=\".75\"/>\n</svg>",
+          "extension": ".svg"
+        }
+      ],
+      "images": [
+        {
+          "src": "/images/program-02-output-1.jpg",
+          "name": "program-02-output-1.jpg",
+          "width": 1800,
+          "height": 1244
+        },
+        {
+          "src": "/images/program-02-output-2.jpg",
+          "name": "program-02-output-2.jpg",
+          "width": 1800,
+          "height": 1200
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "slug": "03-html-registration-form",
+      "title": "Registration Form Using HTML",
+      "statement": "Develop a registration page using HTML forms.",
+      "aim": "To develop a registration page using HTML form controls: text field, password field, dropdown list, list box, radio buttons, checkboxes, text area, and submit and reset buttons.",
+      "description": "HTML forms collect information from users through different input controls. This program creates a student registration form using text and password fields, radio buttons, checkboxes, a dropdown list, a list box and a textarea. Submit and reset buttons allow the user to submit or clear the form.",
+      "instructions": [
+        "a. Use text field",
+        "b. password field",
+        "c. dropdown list",
+        "d. listbox",
+        "e. radio buttons",
+        "f.   checkboxes",
+        "g. textarea",
+        "h. submit and reset button."
+      ],
+      "tags": [
+        "1. <form>",
+        "2. <input>",
+        "a. type=text",
+        "b. type=password",
+        "c. type=radio",
+        "d. type=checkbox",
+        "e. type=submit",
+        "f. type=reset",
+        "3. <select>",
+        "4. <textarea>"
+      ],
+      "steps": [],
+      "files": [
+        {
+          "path": "README.md",
+          "content": "Open `index.html` in a browser. This is a front-end form demonstration; it does not submit data to a server.\n",
+          "extension": ".md"
+        },
+        {
+          "path": "index.html",
+          "content": "<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><title>PLACEHOLDER_TITLE - Registration</title></head>\n<body>\n<h1>Registration Form</h1>\n<form action=\"#\" method=\"post\">\n  <label for=\"fullName\">Name:</label><input id=\"fullName\" name=\"fullName\" type=\"text\" placeholder=\"PLACEHOLDER_NAME\" required><br><br>\n  <label for=\"password\">Password:</label><input id=\"password\" name=\"password\" type=\"password\" placeholder=\"PLACEHOLDER_PASSWORD\" required><br><br>\n  <label for=\"email\">Email:</label><input id=\"email\" name=\"email\" type=\"email\" placeholder=\"PLACEHOLDER_EMAIL\"><br><br>\n  <label for=\"course\">Course:</label>\n  <select id=\"course\" name=\"course\"><option value=\"\">Select an option</option><option>PLACEHOLDER_OPTION_1</option><option>PLACEHOLDER_OPTION_2</option></select><br><br>\n  <label for=\"interests\">Choose items:</label>\n  <select id=\"interests\" name=\"interests\" multiple size=\"3\"><option>PLACEHOLDER_ITEM_1</option><option>PLACEHOLDER_ITEM_2</option><option>PLACEHOLDER_ITEM_3</option></select><br><br>\n  <fieldset><legend>Category</legend><label><input type=\"radio\" name=\"category\" value=\"option1\"> PLACEHOLDER_OPTION_1</label>\n  <label><input type=\"radio\" name=\"category\" value=\"option2\"> PLACEHOLDER_OPTION_2</label></fieldset><br>\n  <fieldset><legend>Preferences</legend><label><input type=\"checkbox\" name=\"preference\" value=\"option1\"> PLACEHOLDER_PREFERENCE_1</label>\n  <label><input type=\"checkbox\" name=\"preference\" value=\"option2\"> PLACEHOLDER_PREFERENCE_2</label></fieldset><br>\n  <label for=\"address\">Address / Description:</label><br><textarea id=\"address\" name=\"address\" rows=\"4\" cols=\"40\" placeholder=\"PLACEHOLDER_TEXT\"></textarea><br><br>\n  <input type=\"submit\" value=\"Submit\"><input type=\"reset\" value=\"Reset\">\n</form>\n</body></html>\n",
+          "extension": ".html"
+        }
+      ],
+      "images": [
+        {
+          "src": "/images/program-03-output-1.jpg",
+          "name": "program-03-output-1.jpg",
+          "width": 1040,
+          "height": 1014
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "slug": "04-javascript-dynamic-page",
+      "title": "Dynamic Web Page Using JavaScript",
+      "statement": "Develop a dynamic web page using JavaScript.",
+      "aim": "To develop a dynamic web page that displays a greeting and date using the Date object, a lucky random number using the Math object, and the last modified information of the page.",
+      "description": "JavaScript makes a webpage dynamic by changing its content during execution. The Date object provides the current date and time, Math.random() generates a random number, and document.lastModified provides the last modified information. The DOM is used to display these values on the page.",
+      "instructions": [
+        "a. Use date object for displaying date and greetings",
+        "b. Use math object to generate lucky random number",
+        "c. Display last modified information about the webpage"
+      ],
+      "tags": [
+        "i. document object:",
+        "1. getElementById()",
+        "2. innerHTML",
+        "ii. Date object:",
+        "1. getHours()",
+        "iii. random()"
+      ],
+      "steps": [],
+      "files": [
+        {
+          "path": "README.md",
+          "content": "Open `index.html` in a browser. Date, greeting, random number and last-modified information are generated by JavaScript.\n",
+          "extension": ".md"
+        },
+        {
+          "path": "index.html",
+          "content": "<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><title>JavaScript Dynamic Page</title></head>\n<body>\n<h1>Dynamic Web Page</h1>\n<p id=\"today\"></p><p id=\"greeting\"></p><p id=\"lucky\"></p><p id=\"modified\"></p>\n<script>\n  const currentDate = new Date();\n  document.getElementById(\"today\").innerHTML = \"Current date and time: \" + currentDate.toLocaleString();\n\n  const hour = currentDate.getHours();\n  let greeting;\n  if (hour < 12) greeting = \"Good morning\";\n  else if (hour < 17) greeting = \"Good afternoon\";\n  else greeting = \"Good evening\";\n  document.getElementById(\"greeting\").innerHTML = greeting + \"!\";\n\n  const luckyNumber = Math.floor(Math.random() * 100) + 1;\n  document.getElementById(\"lucky\").innerHTML = \"Lucky random number: \" + luckyNumber;\n\n  document.getElementById(\"modified\").innerHTML = \"Last modified: \" + document.lastModified;\n</script>\n</body></html>\n",
+          "extension": ".html"
+        }
+      ],
+      "images": [
+        {
+          "src": "/images/program-04-output-1.jpg",
+          "name": "program-04-output-1.jpg",
+          "width": 1800,
+          "height": 314
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "slug": "05-javascript-form-validation",
+      "title": "Registration Form Validation",
+      "statement": "Write a JavaScript program to validate the registration form.",
+      "aim": "To write a JavaScript program that validates a registration form: fields must not be empty, password and confirm password must match, and roll number, name, phone number and email must follow the correct format.",
+      "description": "Form validation checks user input before submission. JavaScript reads the entered values and uses regular expressions to check the roll number, name, phone number and email. It also checks whether the passwords are non-empty and match, and displays a suitable message.",
+      "instructions": [
+        "a. Include field not empty validation",
+        "b. Include password and confirm password match validation",
+        "c. Include name content validation",
+        "d. Include phone number formation validation",
+        "e. Include email format validation"
+      ],
+      "tags": [
+        "a. document object",
+        "i. getElementById()",
+        "ii. innerHTML",
+        "b. search():",
+        "i. Text",
+        "ii. Regular Expression",
+        "1. Validate Roll No: /[0-9]{4}-[0-9]{2}-[0-9]{3}-[0-9]{3}$/",
+        "2. Validate Name: /[A-Z a-z]*$/",
+        "3. Validate Phone: /[0-9]{10}$/",
+        "4. Validate Email: /[A-Z a-z 0-9._]*@[A-Z a-z]*\\.[A-Z a-z]*$/"
+      ],
+      "steps": [],
+      "files": [
+        {
+          "path": "README.md",
+          "content": "Open `index.html` in a browser. The roll-number, name, phone and email checks follow the formats specified in the manual; password confirmation is also checked.\n",
+          "extension": ".md"
+        },
+        {
+          "path": "index.html",
+          "content": "<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><title>Registration Validation</title>\n<style>.field{margin:10px 0}label{display:inline-block;width:150px}#message{font-weight:bold}</style></head>\n<body>\n<h1>Registration Form Validation</h1>\n<form id=\"registrationForm\" novalidate>\n  <div class=\"field\"><label for=\"roll\">Roll number:</label><input id=\"roll\" type=\"text\" placeholder=\"PLACEHOLDER_ROLL_NUMBER\"></div>\n  <div class=\"field\"><label for=\"name\">Name:</label><input id=\"name\" type=\"text\" placeholder=\"PLACEHOLDER_NAME\"></div>\n  <div class=\"field\"><label for=\"phone\">Phone:</label><input id=\"phone\" type=\"text\" placeholder=\"PLACEHOLDER_PHONE\"></div>\n  <div class=\"field\"><label for=\"email\">Email:</label><input id=\"email\" type=\"text\" placeholder=\"PLACEHOLDER_EMAIL\"></div>\n  <div class=\"field\"><label for=\"password\">Password:</label><input id=\"password\" type=\"password\" placeholder=\"PLACEHOLDER_PASSWORD\"></div>\n  <div class=\"field\"><label for=\"confirmPassword\">Confirm password:</label><input id=\"confirmPassword\" type=\"password\" placeholder=\"PLACEHOLDER_PASSWORD\"></div>\n  <button type=\"submit\">Validate</button><button type=\"reset\">Reset</button>\n</form>\n<p id=\"message\" role=\"status\"></p>\n<script>\ndocument.getElementById(\"registrationForm\").addEventListener(\"submit\", function(event) {\n  event.preventDefault();\n  const roll = document.getElementById(\"roll\").value.trim();\n  const name = document.getElementById(\"name\").value.trim();\n  const phone = document.getElementById(\"phone\").value.trim();\n  const email = document.getElementById(\"email\").value.trim();\n  const password = document.getElementById(\"password\").value;\n  const confirmPassword = document.getElementById(\"confirmPassword\").value;\n  const message = document.getElementById(\"message\");\n\n  if (![roll, name, phone, email, password, confirmPassword].every(Boolean)) {\n    message.textContent = \"All fields are required.\"; return;\n  }\n  if (!/[0-9]{4}-[0-9]{2}-[0-9]{3}-[0-9]{3}$/.test(roll)) {\n    message.textContent = \"Enter a roll number in the required format.\"; return;\n  }\n  if (!/^[A-Za-z ]+$/.test(name)) {\n    message.textContent = \"Name must contain alphabetic characters and spaces only.\"; return;\n  }\n  if (!/^[0-9]{10}$/.test(phone)) {\n    message.textContent = \"Phone number must contain exactly 10 digits.\"; return;\n  }\n  if (!/^[A-Za-z0-9._]+@[A-Za-z]+\\.[A-Za-z]+$/.test(email)) {\n    message.textContent = \"Enter a valid email address.\"; return;\n  }\n  if (password !== confirmPassword) {\n    message.textContent = \"Password and confirm password do not match.\"; return;\n  }\n  message.textContent = \"Validation successful.\";\n});\n</script>\n</body></html>\n",
+          "extension": ".html"
+        }
+      ],
+      "images": [
+        {
+          "src": "/images/program-05-output-1.jpg",
+          "name": "program-05-output-1.jpg",
+          "width": 1040,
+          "height": 736
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "slug": "06-javascript-events-dom",
+      "title": "JavaScript Events and DOM Manipulation",
+      "statement": "Create a dynamic web page using JavaScript event handling and DOM manipulation.",
+      "aim": "To create a dynamic web page that handles the load, submit, focus, blur, mouseover, mouseout and click events using event handlers and the DOM.",
+      "description": "Events are actions such as loading a page, submitting a form, clicking a button or moving the mouse. JavaScript event handlers respond to these actions. The DOM allows the program to change webpage text and styles dynamically without reloading the page.",
+      "instructions": [
+        "a. Use event handling for load, submit, focus and blur events",
+        "b. Use DOM for handling mouseover, mouseout and click events"
+      ],
+      "tags": [
+        "i. alert()",
+        "ii. style attribute",
+        "iii. onload()",
+        "iv. onsubmit()",
+        "v. onclick()",
+        "vi. addEventListener()",
+        "vii. onmouseover",
+        "viii. onmouseout"
+      ],
+      "steps": [],
+      "files": [
+        {
+          "path": "README.md",
+          "content": "Open `index.html` in a browser and test load, submit, focus, blur, mouseover, mouseout and click events.\n",
+          "extension": ".md"
+        },
+        {
+          "path": "index.html",
+          "content": "<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><title>Events and DOM Manipulation</title>\n<style>.interactive{padding:18px;background:#e7eef8;display:inline-block;cursor:pointer}input{margin:8px}</style></head>\n<body onload=\"pageLoaded()\">\n<h1>JavaScript Event Handling and DOM</h1>\n<p id=\"loadMessage\"></p>\n<form id=\"sampleForm\">\n  <label for=\"entry\">Enter text:</label><input id=\"entry\" type=\"text\" placeholder=\"PLACEHOLDER_TEXT\">\n  <button type=\"submit\">Submit</button>\n</form>\n<p id=\"formMessage\"></p>\n<div id=\"hoverBox\" class=\"interactive\">Move pointer here</div>\n<p id=\"clickMessage\">Click the box to change this message.</p>\n<script>\nfunction pageLoaded() { document.getElementById(\"loadMessage\").textContent = \"Page loaded successfully.\"; }\nconst entry = document.getElementById(\"entry\");\nentry.addEventListener(\"focus\", () => entry.style.backgroundColor = \"#fff4cc\");\nentry.addEventListener(\"blur\", () => entry.style.backgroundColor = \"white\");\ndocument.getElementById(\"sampleForm\").addEventListener(\"submit\", function(event) {\n  event.preventDefault();\n  alert(\"Form submit event handled.\");\n  document.getElementById(\"formMessage\").textContent = \"Submitted value: \" + entry.value;\n});\nconst box = document.getElementById(\"hoverBox\");\nbox.addEventListener(\"mouseover\", () => box.style.backgroundColor = \"#b8e0d2\");\nbox.addEventListener(\"mouseout\", () => box.style.backgroundColor = \"#e7eef8\");\nbox.addEventListener(\"click\", () => document.getElementById(\"clickMessage\").textContent = \"The click event was handled.\");\n</script>\n</body></html>\n",
+          "extension": ".html"
+        }
+      ],
+      "images": [
+        {
+          "src": "/images/program-06-output-1.jpg",
+          "name": "program-06-output-1.jpg",
+          "width": 1040,
+          "height": 538
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "slug": "07-node-built-in-modules",
+      "title": "Node.js Built-in Modules and File System",
+      "statement": "Demonstrate working of built-in Node.js modules and file system.",
+      "aim": "To demonstrate the built-in Node.js modules: the http module to create a web server, the os module to display system information, and the fs module to open, write, append, read and rename a file.",
+      "description": "Node.js provides built-in modules for server-side programming. The http module creates a web server, the os module provides operating system information, and the fs module performs file operations such as opening, writing, appending, reading and renaming files.",
+      "instructions": [
+        "a. Use http module",
+        "b. Use os module: display Platform, Architecture, Hostname and OS type",
+        "c. Use fs module: implement readFileSync, open, write, append and rename"
+      ],
+      "tags": [
+        "i. require()",
+        "ii. createServer()",
+        "iii. writeHead()",
+        "iv. write()",
+        "v. listen()",
+        "vi. open()",
+        "vii. writeFile()",
+        "viii. appendFile()",
+        "ix. rename()"
+      ],
+      "steps": [
+        "1. Create folder",
+        "2. Open VS Code",
+        "3. Goto file->open folder and select folder",
+        "4. Click new file in the explorer window",
+        "5. Name the file as index.js",
+        "6. Type the Node.js code in index.js",
+        "7. Goto Terminal->New Terminal",
+        "8. In the terminal type node index.js and enter",
+        "9. Open webbrowser and type url localhost:8080",
+        "Methods to be used:",
+        "i. require()",
+        "ii. createServer()",
+        "iii. writeHead()",
+        "iv. write()",
+        "v. listen()",
+        "vi. open()",
+        "vii. writeFile()",
+        "viii. appendFile()",
+        "ix. rename()"
+      ],
+      "files": [
+        {
+          "path": "README.md",
+          "content": "Run:\n```bash\nnode index.js\n```\nOpen `http://localhost:8080`. The program uses `http`, `os`, and `fs`, including synchronous reading, open, write, append and rename operations. Generated files are placed in `data/`.\n",
+          "extension": ".md"
+        },
+        {
+          "path": "index.js",
+          "content": "const http = require(\"http\");\nconst os = require(\"os\");\nconst fs = require(\"fs\");\nconst path = require(\"path\");\n\nconst dataDirectory = path.join(__dirname, \"data\");\nconst filePath = path.join(dataDirectory, \"sample.txt\");\nfs.mkdirSync(dataDirectory, { recursive: true });\n\nconst initialContent = \"PLACEHOLDER_INITIAL_CONTENT\";\nfs.writeFileSync(filePath, initialContent, \"utf8\");\nconst syncContent = fs.readFileSync(filePath, \"utf8\");\n\nconst createdFile = path.join(dataDirectory, \"created.txt\");\nfs.open(createdFile, \"w\", (openError, fd) => {\n  if (openError) return console.error(openError);\n  fs.write(fd, \"PLACEHOLDER_WRITTEN_CONTENT\", (writeError) => {\n    if (writeError) console.error(writeError);\n    fs.close(fd, () => {});\n  });\n});\n\nfs.appendFile(filePath, \"\\nPLACEHOLDER_APPENDED_CONTENT\", (appendError) => {\n  if (appendError) console.error(appendError);\n});\n\nconst renamedFile = path.join(dataDirectory, \"renamed.txt\");\nsetTimeout(() => {\n  fs.rename(createdFile, renamedFile, (renameError) => {\n    if (renameError && renameError.code !== \"ENOENT\") console.error(renameError);\n  });\n}, 100);\n\nconst server = http.createServer((request, response) => {\n  response.writeHead(200, { \"Content-Type\": \"text/html; charset=utf-8\" });\n  response.write(\"<h1>Node.js Built-in Modules</h1>\");\n  response.write(\"<p>Platform: \" + os.platform() + \"</p>\");\n  response.write(\"<p>Architecture: \" + os.arch() + \"</p>\");\n  response.write(\"<p>Hostname: \" + os.hostname() + \"</p>\");\n  response.write(\"<p>Operating system: \" + os.type() + \"</p>\");\n  response.write(\"<p>File content read synchronously: \" + syncContent + \"</p>\");\n  response.end(\"<p>File operations: open, write, append and rename are demonstrated.</p>\");\n});\n\nserver.listen(8080, () => console.log(\"Server running at http://localhost:8080\"));\n",
+          "extension": ".js"
+        }
+      ],
+      "images": [
+        {
+          "src": "/images/program-07-output-1.jpg",
+          "name": "program-07-output-1.jpg",
+          "width": 1800,
+          "height": 307
+        },
+        {
+          "src": "/images/program-07-output-2.jpg",
+          "name": "program-07-output-2.jpg",
+          "width": 1040,
+          "height": 393
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "slug": "08-express-routes",
+      "title": "Express Routing and URL Parameters",
+      "statement": "Demonstrate routes and parameter handling in Express.js.",
+      "aim": "To demonstrate routing in Express.js using a separate Routes folder with login and signup pages, and to read values from URL parameters.",
+      "description": "Express.js routing connects URL paths to request handlers. This program uses separate route files for login and signup pages. Route parameters are read from the request object to display information supplied through the URL.",
+      "instructions": [
+        "a. Create Routes folder and have login and signup pages in the application",
+        "b. Implement routes logic from index.js file",
+        "c. Retrieve username from the request parameters and display"
+      ],
+      "tags": [],
+      "steps": [
+        "1. Create folder",
+        "2. Open VS Code",
+        "3. Goto file->open folder and select folder",
+        "4. Open terminal and execute:",
+        "•   In College Proxy: npm config set proxy http://10.2.0.25:3128",
+        "•   Run npm init -y",
+        "5. Run npm install express",
+        "6. Click new file in the explorer window",
+        "7. Name the file as index.js",
+        "8. Type the Node.js and Express code in index.js file",
+        "9. Create Routes folder",
+        "10. Name the file as login.js",
+        "11. Type the Node.js and Express code in login.js",
+        "12. Name the file as signup.js",
+        "13. Type the Node.js and Express code in signup.js",
+        "14. Goto Terminal->New Terminal",
+        "15. In the terminal run node index.js",
+        "16. Open webbrowser and type url :",
+        "•   http://localhost:8080/",
+        "•   http://localhost:8080/Signup",
+        "•   http://localhost:8080/Login",
+        "•   http://localhost:8080/display/nameabc/pwdabcd"
+      ],
+      "files": [
+        {
+          "path": "README.md",
+          "content": "Run `npm install`, then `npm start`. Visit `http://localhost:8080/`, `/Signup`, `/Login`, and `/display/PLACEHOLDER_NAME/PLACEHOLDER_PASSWORD`. The parameter route displays the name parameter and does not echo the password.\n",
+          "extension": ".md"
+        },
+        {
+          "path": "index.js",
+          "content": "const express = require(\"express\");\nconst path = require(\"path\");\nconst app = express();\nconst PORT = 8080;\n\napp.use(express.urlencoded({ extended: true }));\napp.use(express.json());\napp.use(express.static(path.join(__dirname, \"public\")));\n\nconst loginRoutes = require(\"./Routes/login\");\nconst signupRoutes = require(\"./Routes/signup\");\napp.use(\"/Login\", loginRoutes);\napp.use(\"/Signup\", signupRoutes);\n\napp.get(\"/\", (req, res) => res.sendFile(path.join(__dirname, \"public\", \"index.html\")));\napp.get(\"/display/:name/:password\", (req, res) => {\n  res.send(`<h1>Route Parameter Demonstration</h1><p>Name: ${escapeHtml(req.params.name)}</p><p>Password parameter received.</p>`);\n});\nfunction escapeHtml(value) {\n  return String(value).replace(/[&<>\"']/g, character => ({\n    \"&\": \"&amp;\", \"<\": \"&lt;\", \">\": \"&gt;\", '\"': \"&quot;\", \"'\": \"&#39;\"\n  }[character]));\n}\napp.listen(PORT, () => console.log(`Server running at http://localhost:${PORT}`));\n",
+          "extension": ".js"
+        },
+        {
+          "path": "package.json",
+          "content": "{\n  \"name\": \"program-08-express-routes\",\n  \"version\": \"1.0.0\",\n  \"private\": true,\n  \"main\": \"index.js\",\n  \"scripts\": {\n    \"start\": \"node index.js\"\n  },\n  \"dependencies\": {\n    \"express\": \"^4.21.2\"\n  }\n}",
+          "extension": ".json"
+        },
+        {
+          "path": "Routes/login.js",
+          "content": "const express = require(\"express\");\nconst router = express.Router();\nrouter.get(\"/\", (req, res) => res.sendFile(require(\"path\").join(__dirname, \"..\", \"public\", \"login.html\")));\nrouter.post(\"/\", (req, res) => res.send(\"<h2>Login request received.</h2>\"));\nmodule.exports = router;\n",
+          "extension": ".js"
+        },
+        {
+          "path": "Routes/signup.js",
+          "content": "const express = require(\"express\");\nconst router = express.Router();\nrouter.get(\"/\", (req, res) => res.sendFile(require(\"path\").join(__dirname, \"..\", \"public\", \"signup.html\")));\nrouter.post(\"/\", (req, res) => res.send(\"<h2>Signup request received.</h2>\"));\nmodule.exports = router;\n",
+          "extension": ".js"
+        },
+        {
+          "path": "public/index.html",
+          "content": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><title>Express Routes</title></head><body>\n<h1>Express Route Demonstration</h1><p><a href=\"/Login\">Login</a></p><p><a href=\"/Signup\">Signup</a></p>\n<p><a href=\"/display/PLACEHOLDER_NAME/PLACEHOLDER_PASSWORD\">Display route parameters</a></p>\n</body></html>\n",
+          "extension": ".html"
+        },
+        {
+          "path": "public/login.html",
+          "content": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><title>Login</title></head><body><h1>Login</h1>\n<form method=\"post\" action=\"/Login\"><input name=\"name\" placeholder=\"PLACEHOLDER_NAME\"><input type=\"password\" name=\"password\" placeholder=\"PLACEHOLDER_PASSWORD\"><button>Submit</button></form></body></html>\n",
+          "extension": ".html"
+        },
+        {
+          "path": "public/signup.html",
+          "content": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\"><title>Signup</title></head><body><h1>Signup</h1>\n<form method=\"post\" action=\"/Signup\"><input name=\"name\" placeholder=\"PLACEHOLDER_NAME\"><input type=\"password\" name=\"password\" placeholder=\"PLACEHOLDER_PASSWORD\"><button>Submit</button></form></body></html>\n",
+          "extension": ".html"
+        }
+      ],
+      "images": [
+        {
+          "src": "/images/program-08-output-1.jpg",
+          "name": "program-08-output-1.jpg",
+          "width": 1500,
+          "height": 765
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "slug": "09-mvc-architecture",
+      "title": "MVC Architecture with Express and EJS",
+      "statement": "Write a program to implement MVC architecture.",
+      "aim": "To implement the MVC (Model-View-Controller) architecture in Node.js and Express using an array of students as the model, an EJS file as the view and a function as the controller.",
+      "description": "MVC separates an application into Model, View and Controller. The model stores student data in an array, the view uses an EJS template to display the marks memo, and the controller processes the request and passes the data to the view.",
+      "instructions": [
+        "a. Create data model using arrays with students sample data",
+        "b. Create views folder with ejs file",
+        "c. Write controller logic",
+        "Steps to be followed",
+        "1. Create folder",
+        "2. Open VS Code",
+        "3. Goto file->open folder and select folder",
+        "4. Open terminal and execute:",
+        "•   In College Proxy: npm config set proxy http://10.2.0.25:3128",
+        "•   Run npm init -y",
+        "•   Run npm install express ejs",
+        "5. Click new file in the explorer window",
+        "6. Name the file as index.js",
+        "7. Type the code in index.js file",
+        "8. Create views folder",
+        "9. Name the file as memo.ejs",
+        "10. Type the code in memo.ejs",
+        "11. Goto Terminal->New Terminal",
+        "12. In the terminal run node index.js",
+        "13. Open webbrowser and type url :",
+        "•   http://localhost:8080/"
+      ],
+      "tags": [],
+      "steps": [
+        "1. Create folder",
+        "2. Open VS Code",
+        "3. Goto file->open folder and select folder",
+        "4. Open terminal and execute:",
+        "•   In College Proxy: npm config set proxy http://10.2.0.25:3128",
+        "•   Run npm init -y",
+        "•   Run npm install express ejs",
+        "5. Click new file in the explorer window",
+        "6. Name the file as index.js",
+        "7. Type the code in index.js file",
+        "8. Create views folder",
+        "9. Name the file as memo.ejs",
+        "10. Type the code in memo.ejs",
+        "11. Goto Terminal->New Terminal",
+        "12. In the terminal run node index.js",
+        "13. Open webbrowser and type url :",
+        "•   http://localhost:8080/"
+      ],
+      "files": [
+        {
+          "path": "README.md",
+          "content": "Run `npm install`, then `npm start`. Open `http://localhost:8080/`. The model, controller route and EJS view are separated as required.\n",
+          "extension": ".md"
+        },
+        {
+          "path": "index.js",
+          "content": "const express = require(\"express\");\nconst path = require(\"path\");\nconst app = express();\nconst PORT = 8080;\n\napp.set(\"view engine\", \"ejs\");\napp.set(\"views\", path.join(__dirname, \"views\"));\n\n// Model: sample records contain placeholders rather than personal data.\nconst records = [\n  { id: 1, name: \"PLACEHOLDER_NAME_1\", rollNumber: \"PLACEHOLDER_ROLL_NUMBER_1\", subject: \"PLACEHOLDER_SUBJECT_1\" },\n  { id: 2, name: \"PLACEHOLDER_NAME_2\", rollNumber: \"PLACEHOLDER_ROLL_NUMBER_2\", subject: \"PLACEHOLDER_SUBJECT_2\" },\n  { id: 3, name: \"PLACEHOLDER_NAME_3\", rollNumber: \"PLACEHOLDER_ROLL_NUMBER_3\", subject: \"PLACEHOLDER_SUBJECT_3\" }\n];\n\n// Controller: receives the request and selects model data for the view.\napp.get(\"/\", (req, res) => {\n  res.render(\"memo\", { title: \"PLACEHOLDER_TITLE\", records });\n});\n\napp.listen(PORT, () => console.log(`MVC application running at http://localhost:${PORT}`));\n",
+          "extension": ".js"
+        },
+        {
+          "path": "package.json",
+          "content": "{\n  \"name\": \"program-09-mvc\",\n  \"version\": \"1.0.0\",\n  \"private\": true,\n  \"main\": \"index.js\",\n  \"scripts\": {\n    \"start\": \"node index.js\"\n  },\n  \"dependencies\": {\n    \"ejs\": \"^3.1.10\",\n    \"express\": \"^4.21.2\"\n  }\n}",
+          "extension": ".json"
+        },
+        {
+          "path": "views/memo.ejs",
+          "content": "<!DOCTYPE html>\n<html lang=\"en\">\n<head><meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><title><%= title %></title></head>\n<body>\n<h1><%= title %></h1>\n<h2>Sample Records</h2>\n<table border=\"1\" cellpadding=\"8\">\n<thead><tr><th>ID</th><th>Name</th><th>Roll Number</th><th>Subject</th></tr></thead>\n<tbody>\n<% records.forEach(function(record) { %>\n<tr><td><%= record.id %></td><td><%= record.name %></td><td><%= record.rollNumber %></td><td><%= record.subject %></td></tr>\n<% }); %>\n</tbody></table>\n</body></html>\n",
+          "extension": ".ejs"
+        }
+      ],
+      "images": [
+        {
+          "src": "/images/program-09-output-1.jpg",
+          "name": "program-09-output-1.jpg",
+          "width": 1500,
+          "height": 405
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "slug": "10-react-html-jsx",
+      "title": "Rendering HTML and JSX with React",
+      "statement": "Demonstrate rendering HTML and JSX using React.js.",
+      "aim": "To demonstrate how React renders HTML elements written as JSX, including JavaScript expressions inside curly braces.",
+      "description": "React uses components to build user interfaces. JSX allows HTML-like markup and JavaScript expressions to be written together. This program demonstrates rendering elements, displaying variable values and applying styles using JSX. Steps to be followed 1. Create folder 2. Open VS Code 3. Goto file->open folder and select folder 4. Open terminal and execute: a. In College Proxy: npm config set proxy http://10.2.0.25:3128 b. npm install -g create-react-app 5. npx create-react-app . //make sure folder 10 is empty 6. npm start 7. wait till installation completes and subfolders and files are created 8. Open src and open App.js file 9. Remove all statements except the first div statement and last div statement from App function inside return function 10. Save the App.js file and Reload the page in the web browser 11. Type the code in App.js file",
+      "instructions": [],
+      "tags": [],
+      "steps": [
+        "1. Create folder",
+        "2. Open VS Code",
+        "3. Goto file->open folder and select folder",
+        "4. Open terminal and execute:",
+        "a. In College Proxy: npm config set proxy http://10.2.0.25:3128",
+        "b. npm install -g create-react-app",
+        "5. npx create-react-app . //make sure folder 10 is empty",
+        "6. npm start",
+        "7. wait till installation completes and subfolders and files are created",
+        "8. Open src and open App.js file",
+        "9. Remove all statements except the first div statement and last div statement from App function",
+        "inside return function",
+        "10. Save the App.js file and Reload the page in the web browser",
+        "11. Type the code in App.js file"
+      ],
+      "files": [
+        {
+          "path": "README.md",
+          "content": "Run `npm install` and `npm start` in this directory. The development server opens the React HTML and JSX application in a browser.\n",
+          "extension": ".md"
+        },
+        {
+          "path": "package.json",
+          "content": "{\n  \"name\": \"10-react-html-jsx\",\n  \"version\": \"1.0.0\",\n  \"private\": true,\n  \"dependencies\": {\n    \"@testing-library/jest-dom\": \"^6.6.3\",\n    \"@testing-library/react\": \"^16.1.0\",\n    \"@testing-library/user-event\": \"^14.5.2\",\n    \"react\": \"^18.3.1\",\n    \"react-dom\": \"^18.3.1\",\n    \"react-scripts\": \"5.0.1\",\n    \"web-vitals\": \"^2.1.4\"\n  },\n  \"scripts\": {\n    \"start\": \"react-scripts start\",\n    \"build\": \"react-scripts build\",\n    \"test\": \"react-scripts test\",\n    \"eject\": \"react-scripts eject\"\n  }\n}",
+          "extension": ".json"
+        },
+        {
+          "path": "public/index.html",
+          "content": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>React HTML and JSX</title></head><body><noscript>JavaScript is required.</noscript><div id=\"root\"></div></body></html>",
+          "extension": ".html"
+        },
+        {
+          "path": "src/App.js",
+          "content": "import React from \"react\";\n\nfunction App() {\n  const htmlContent = { __html: \"<h2>HTML content rendered using dangerouslySetInnerHTML</h2><p>This is an HTML string.</p>\" };\n  return (\n    <main className=\"panel\">\n      <h1>Rendering HTML and JSX using React</h1>\n      <section dangerouslySetInnerHTML={htmlContent} />\n      <hr />\n      <h2>JSX Content</h2>\n      <p>This paragraph is written directly using JSX syntax.</p>\n      <ul><li>JSX element one</li><li>JSX element two</li><li>JSX element three</li></ul>\n    </main>\n  );\n}\nexport default App;\n",
+          "extension": ".js"
+        },
+        {
+          "path": "src/index.css",
+          "content": "body { margin: 0; padding: 24px; font-family: Arial, sans-serif; color: #172033; background: #f3f6fa; } button, input, select { padding: 8px; margin: 5px; } .panel { background: white; padding: 18px; border-radius: 8px; max-width: 850px; }",
+          "extension": ".css"
+        },
+        {
+          "path": "src/index.js",
+          "content": "import React from \"react\";\nimport { createRoot } from \"react-dom/client\";\nimport App from \"./App\";\nimport \"./index.css\";\nconst root = createRoot(document.getElementById(\"root\"));\nroot.render(<React.StrictMode><App /></React.StrictMode>);\n",
+          "extension": ".js"
+        }
+      ],
+      "images": [
+        {
+          "src": "/images/program-10-output-1.jpg",
+          "name": "program-10-output-1.jpg",
+          "width": 1040,
+          "height": 526
+        }
+      ]
+    },
+    {
+      "number": 11,
+      "slug": "11-react-props-events-lists-forms",
+      "title": "React Props, Events, Lists and Forms",
+      "statement": "Demonstrate use of props, events, lists and forms using React.js.",
+      "aim": "To demonstrate props, event handling, rendering lists and handling forms in a React application.",
+      "description": "In React, props pass data to components, events handle user actions and state stores changing values. Lists display multiple items, while forms collect user input. This program demonstrates these concepts through interactive components. Steps to be followed 1. Create folder 2. Open VS Code 3. Goto file->open folder and select folder 4. Open terminal and execute: •   In College Proxy: npm config set proxy http://10.2.0.25:3128 •   npm install -g create-react-app 5. npx create-react-app . //make sure folder 10 is empty 6. npm start 7. wait till installation completes and subfolders and files are created 8. Open src and open App.js file 9. Remove all statements except the first div statement and last div statement from App function inside return function 10. Save the App.js file and Reload the page in the web browser 11.Type the code in App.js file",
+      "instructions": [],
+      "tags": [],
+      "steps": [
+        "1. Create folder",
+        "2. Open VS Code",
+        "3. Goto file->open folder and select folder",
+        "4. Open terminal and execute:",
+        "•   In College Proxy: npm config set proxy http://10.2.0.25:3128",
+        "•   npm install -g create-react-app",
+        "5. npx create-react-app . //make sure folder 10 is empty",
+        "6. npm start",
+        "7. wait till installation completes and subfolders and files are created",
+        "8. Open src and open App.js file",
+        "9. Remove all statements except the first div statement and last div statement from App function",
+        "inside return function",
+        "10. Save the App.js file and Reload the page in the web browser",
+        "11.Type the code in App.js file"
+      ],
+      "files": [
+        {
+          "path": "README.md",
+          "content": "Run `npm install` and `npm start` in this directory. The development server opens the React props, events, lists and forms application in a browser.\n",
+          "extension": ".md"
+        },
+        {
+          "path": "package.json",
+          "content": "{\n  \"name\": \"11-react-props-events-lists-forms\",\n  \"version\": \"1.0.0\",\n  \"private\": true,\n  \"dependencies\": {\n    \"@testing-library/jest-dom\": \"^6.6.3\",\n    \"@testing-library/react\": \"^16.1.0\",\n    \"@testing-library/user-event\": \"^14.5.2\",\n    \"react\": \"^18.3.1\",\n    \"react-dom\": \"^18.3.1\",\n    \"react-scripts\": \"5.0.1\",\n    \"web-vitals\": \"^2.1.4\"\n  },\n  \"scripts\": {\n    \"start\": \"react-scripts start\",\n    \"build\": \"react-scripts build\",\n    \"test\": \"react-scripts test\",\n    \"eject\": \"react-scripts eject\"\n  }\n}",
+          "extension": ".json"
+        },
+        {
+          "path": "public/index.html",
+          "content": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>React props, events, lists and forms</title></head><body><noscript>JavaScript is required.</noscript><div id=\"root\"></div></body></html>",
+          "extension": ".html"
+        },
+        {
+          "path": "src/App.js",
+          "content": "import React, { useState } from \"react\";\n\nfunction WelcomeCard({ title, description }) {\n  return <section className=\"panel\"><h2>{title}</h2><p>{description}</p></section>;\n}\n\nfunction App() {\n  const [items, setItems] = useState([\"PLACEHOLDER_ITEM_1\", \"PLACEHOLDER_ITEM_2\", \"PLACEHOLDER_ITEM_3\"]);\n  const [entry, setEntry] = useState(\"\");\n  const [selected, setSelected] = useState(\"PLACEHOLDER_OPTION_1\");\n  const [message, setMessage] = useState(\"\");\n\n  function addItem(event) {\n    event.preventDefault();\n    if (!entry.trim()) { setMessage(\"Enter a value before adding.\"); return; }\n    setItems(previous => [...previous, entry.trim()]);\n    setEntry(\"\");\n    setMessage(\"Item added.\");\n  }\n\n  return (\n    <main>\n      <h1>React Props, Events, Lists and Forms</h1>\n      <WelcomeCard title=\"PLACEHOLDER_TITLE\" description=\"This component receives values through props.\" />\n      <section className=\"panel\">\n        <h2>List</h2>\n        <ul>{items.map((item, index) => <li key={`${index}-${item}`}>{item}</li>)}</ul>\n        <form onSubmit={addItem}>\n          <label htmlFor=\"newItem\">New item:</label>\n          <input id=\"newItem\" value={entry} onChange={event => setEntry(event.target.value)} placeholder=\"PLACEHOLDER_ITEM\" />\n          <button type=\"submit\">Add item</button>\n        </form>\n        <p>{message}</p>\n      </section>\n      <section className=\"panel\">\n        <h2>Select Form</h2>\n        <select value={selected} onChange={event => setSelected(event.target.value)}>\n          <option>PLACEHOLDER_OPTION_1</option><option>PLACEHOLDER_OPTION_2</option>\n        </select>\n        <p>Selected value: {selected}</p>\n        <button onClick={() => setMessage(`Selected: ${selected}`)}>Show selection</button>\n      </section>\n    </main>\n  );\n}\nexport default App;\n",
+          "extension": ".js"
+        },
+        {
+          "path": "src/index.css",
+          "content": "body { margin: 0; padding: 24px; font-family: Arial, sans-serif; color: #172033; background: #f3f6fa; } button, input, select { padding: 8px; margin: 5px; } .panel { background: white; padding: 18px; border-radius: 8px; max-width: 850px; }",
+          "extension": ".css"
+        },
+        {
+          "path": "src/index.js",
+          "content": "import React from \"react\";\nimport { createRoot } from \"react-dom/client\";\nimport App from \"./App\";\nimport \"./index.css\";\nconst root = createRoot(document.getElementById(\"root\"));\nroot.render(<React.StrictMode><App /></React.StrictMode>);\n",
+          "extension": ".js"
+        }
+      ],
+      "images": [
+        {
+          "src": "/images/program-11-output-1.jpg",
+          "name": "program-11-output-1.jpg",
+          "width": 1040,
+          "height": 958
+        }
+      ]
+    },
+    {
+      "number": 12,
+      "slug": "12-spa-rest-service",
+      "title": "Single Page Application Using a REST Service",
+      "statement": "Create a Single Page Application (SPA) using REST service.",
+      "aim": "To create a REST service using Node.js and Express that returns student data in JSON format, and a React Single Page Application that consumes the service and displays the data in one page.",
+      "description": "A REST service provides data through HTTP endpoints. This program uses Express to supply student details and marks in JSON format. A React Single Page Application retrieves the data and displays it together on one page. Steps to be followed 1. Create folder, inside folder create folder RestService & folder spa //For RestService 2. Open VS Code 3. Goto file->open folder, open and select folder \"RestService\" 4. Open terminal and execute: i. In College Proxy: npm config set proxy http://10.2.0.25:3128 ii. Run npm init -y iii. Run npm install express iv. Run npm install cors 5. Click new file in the explorer window 6. Name the file as index.js 7. Type the code in index.js file 8. copy the files emarks.json, imarks.json and students.json 9. Goto Terminal->New Terminal 10. In the terminal run node index.js 11. Open webbrowser and check url : i. http://localhost:8080/students ii. http://localhost:8080/imarks iii. http://localhost:8080/emarks //For SPA 12. Open VS Code 13. Goto file->open folder, open spa folder and select folder spa 14. Open terminal and execute: i. In College Proxy: npm config set proxy http://10.2.0.25:3128 ii. npm install -g create-react-app 15. npx create-react-app . 16. npm start 17. wait till installation completes and subfolders and files are created 18. Open src and open App.js file 19. Remove all statements from App.js file 20. Save the App.js file and Reload the page in the web browser 21. Type the code in App.js file",
+      "instructions": [],
+      "tags": [],
+      "steps": [
+        "1. Create folder, inside folder create folder RestService & folder spa",
+        "//For RestService",
+        "2. Open VS Code",
+        "3. Goto file->open folder, open and select folder \"RestService\"",
+        "4. Open terminal and execute:",
+        "i. In College Proxy: npm config set proxy http://10.2.0.25:3128",
+        "ii. Run npm init -y",
+        "iii. Run npm install express",
+        "iv. Run npm install cors",
+        "5. Click new file in the explorer window",
+        "6. Name the file as index.js",
+        "7. Type the code in index.js file",
+        "8. copy the files emarks.json, imarks.json and students.json",
+        "9. Goto Terminal->New Terminal",
+        "10. In the terminal run node index.js",
+        "11. Open webbrowser and check url :",
+        "i. http://localhost:8080/students",
+        "ii. http://localhost:8080/imarks",
+        "iii. http://localhost:8080/emarks",
+        "//For SPA",
+        "12. Open VS Code",
+        "13. Goto file->open folder, open spa folder and select folder spa",
+        "14. Open terminal and execute:",
+        "i. In College Proxy: npm config set proxy http://10.2.0.25:3128",
+        "ii. npm install -g create-react-app",
+        "15. npx create-react-app .",
+        "16. npm start",
+        "17. wait till installation completes and subfolders and files are created",
+        "18. Open src and open App.js file",
+        "19. Remove all statements from App.js file",
+        "20. Save the App.js file and Reload the page in the web browser",
+        "21. Type the code in App.js file"
+      ],
+      "files": [
+        {
+          "path": "README.md",
+          "content": "Two applications are included:\n1. In `RestService`, run `npm install` and `npm start` (port 8080).\n2. In `spa`, run `npm install` and `npm start` (React development port).\nThe React SPA fetches `/students`, `/imarks` and `/emarks` from the REST service.\n",
+          "extension": ".md"
+        },
+        {
+          "path": "RestService/index.js",
+          "content": "const express = require(\"express\");\nconst cors = require(\"cors\");\nconst path = require(\"path\");\nconst app = express();\nconst PORT = 8080;\napp.use(cors());\napp.use(express.json());\n\nconst readJson = (file) => require(path.join(__dirname, \"data\", file));\napp.get(\"/students\", (req, res) => res.json(readJson(\"students.json\")));\napp.get(\"/imarks\", (req, res) => res.json(readJson(\"imarks.json\")));\napp.get(\"/emarks\", (req, res) => res.json(readJson(\"emarks.json\")));\n\napp.listen(PORT, () => console.log(`REST service running at http://localhost:${PORT}`));\n",
+          "extension": ".js"
+        },
+        {
+          "path": "RestService/package.json",
+          "content": "{\n  \"name\": \"program-12-rest-service\",\n  \"version\": \"1.0.0\",\n  \"private\": true,\n  \"main\": \"index.js\",\n  \"scripts\": {\n    \"start\": \"node index.js\"\n  },\n  \"dependencies\": {\n    \"cors\": \"^2.8.5\",\n    \"express\": \"^4.21.2\"\n  }\n}",
+          "extension": ".json"
+        },
+        {
+          "path": "RestService/data/emarks.json",
+          "content": "[\n  {\n    \"id\": 1,\n    \"rollNumber\": \"PLACEHOLDER_ROLL_NUMBER_1\",\n    \"marks\": \"PLACEHOLDER_MARKS_1\"\n  },\n  {\n    \"id\": 2,\n    \"rollNumber\": \"PLACEHOLDER_ROLL_NUMBER_2\",\n    \"marks\": \"PLACEHOLDER_MARKS_2\"\n  }\n]",
+          "extension": ".json"
+        },
+        {
+          "path": "RestService/data/imarks.json",
+          "content": "[\n  {\n    \"id\": 1,\n    \"rollNumber\": \"PLACEHOLDER_ROLL_NUMBER_1\",\n    \"marks\": \"PLACEHOLDER_MARKS_1\"\n  },\n  {\n    \"id\": 2,\n    \"rollNumber\": \"PLACEHOLDER_ROLL_NUMBER_2\",\n    \"marks\": \"PLACEHOLDER_MARKS_2\"\n  }\n]",
+          "extension": ".json"
+        },
+        {
+          "path": "RestService/data/students.json",
+          "content": "[\n  {\n    \"id\": 1,\n    \"name\": \"PLACEHOLDER_NAME_1\",\n    \"rollNumber\": \"PLACEHOLDER_ROLL_NUMBER_1\"\n  },\n  {\n    \"id\": 2,\n    \"name\": \"PLACEHOLDER_NAME_2\",\n    \"rollNumber\": \"PLACEHOLDER_ROLL_NUMBER_2\"\n  }\n]",
+          "extension": ".json"
+        },
+        {
+          "path": "spa/README.md",
+          "content": "Run `npm install` and `npm start` in this directory. The development server opens the SPA using REST service application in a browser.\n",
+          "extension": ".md"
+        },
+        {
+          "path": "spa/package.json",
+          "content": "{\n  \"name\": \"12-spa-rest-service-spa\",\n  \"version\": \"1.0.0\",\n  \"private\": true,\n  \"dependencies\": {\n    \"@testing-library/jest-dom\": \"^6.6.3\",\n    \"@testing-library/react\": \"^16.1.0\",\n    \"@testing-library/user-event\": \"^14.5.2\",\n    \"react\": \"^18.3.1\",\n    \"react-dom\": \"^18.3.1\",\n    \"react-scripts\": \"5.0.1\",\n    \"web-vitals\": \"^2.1.4\"\n  },\n  \"scripts\": {\n    \"start\": \"react-scripts start\",\n    \"build\": \"react-scripts build\",\n    \"test\": \"react-scripts test\",\n    \"eject\": \"react-scripts eject\"\n  }\n}",
+          "extension": ".json"
+        },
+        {
+          "path": "spa/public/index.html",
+          "content": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>SPA using REST service</title></head><body><noscript>JavaScript is required.</noscript><div id=\"root\"></div></body></html>",
+          "extension": ".html"
+        },
+        {
+          "path": "spa/src/App.js",
+          "content": "import React, { useEffect, useState } from \"react\";\n\nfunction App() {\n  const [resource, setResource] = useState(\"students\");\n  const [records, setRecords] = useState([]);\n  const [error, setError] = useState(\"\");\n  const [loading, setLoading] = useState(false);\n\n  useEffect(() => {\n    let active = true;\n    setLoading(true); setError(\"\");\n    fetch(`http://localhost:8080/${resource}`)\n      .then(response => { if (!response.ok) throw new Error(\"REST request failed\"); return response.json(); })\n      .then(data => { if (active) setRecords(data); })\n      .catch(() => { if (active) setError(\"Unable to load data. Check that the REST service is running.\"); })\n      .finally(() => { if (active) setLoading(false); });\n    return () => { active = false; };\n  }, [resource]);\n\n  return (\n    <main className=\"panel\">\n      <h1>Single Page Application using REST Service</h1>\n      <label htmlFor=\"resource\">Choose resource:</label>\n      <select id=\"resource\" value={resource} onChange={event => setResource(event.target.value)}>\n        <option value=\"students\">Students</option><option value=\"imarks\">Internal Marks</option><option value=\"emarks\">External Marks</option>\n      </select>\n      {loading && <p>Loading...</p>}\n      {error && <p role=\"alert\">{error}</p>}\n      {!loading && !error && <pre>{JSON.stringify(records, null, 2)}</pre>}\n    </main>\n  );\n}\nexport default App;\n",
+          "extension": ".js"
+        },
+        {
+          "path": "spa/src/index.css",
+          "content": "body { margin: 0; padding: 24px; font-family: Arial, sans-serif; color: #172033; background: #f3f6fa; } button, input, select { padding: 8px; margin: 5px; } .panel { background: white; padding: 18px; border-radius: 8px; max-width: 850px; }",
+          "extension": ".css"
+        },
+        {
+          "path": "spa/src/index.js",
+          "content": "import React from \"react\";\nimport { createRoot } from \"react-dom/client\";\nimport App from \"./App\";\nimport \"./index.css\";\nconst root = createRoot(document.getElementById(\"root\"));\nroot.render(<React.StrictMode><App /></React.StrictMode>);\n",
+          "extension": ".js"
+        }
+      ],
+      "images": [
+        {
+          "src": "/images/program-12-output-1.jpg",
+          "name": "program-12-output-1.jpg",
+          "width": 1500,
+          "height": 390
+        }
+      ]
+    },
+    {
+      "number": 13,
+      "slug": "13-mongodb-create-database",
+      "title": "Creating a MongoDB Database and Collections",
+      "statement": "Write a Node.js program to create a database and collections in MongoDB.",
+      "aim": "To write a Node.js program that connects to MongoDB, creates a database and collections, and inserts documents into them.",
+      "description": "MongoDB is a NoSQL database that stores data as documents within collections. This program uses the Node.js MongoDB driver to connect to the database, create collections and insert documents. Steps to be followed 1. Create folder 2. Open VS Code 3. Goto file->open folder and select folder 4. Open terminal and execute: i. In College Proxy: npm config set proxy http://10.2.0.25:3128 ii. Run npm init -y iii. Run npm install mongodb@4.1.0 5. Click new file in the explorer window 6. Name the file as index.js 7. Type the code in index.js file",
+      "instructions": [],
+      "tags": [],
+      "steps": [
+        "1. Create folder",
+        "2. Open VS Code",
+        "3. Goto file->open folder and select folder",
+        "4. Open terminal and execute:",
+        "i. In College Proxy: npm config set proxy http://10.2.0.25:3128",
+        "ii. Run npm init -y",
+        "iii. Run npm install mongodb@4.1.0",
+        "5. Click new file in the explorer window",
+        "6. Name the file as index.js",
+        "7. Type the code in index.js file"
+      ],
+      "files": [
+        {
+          "path": "README.md",
+          "content": "Run `npm install`. Replace `PLACEHOLDER_MONGODB_URI`, `PLACEHOLDER_DATABASE_NAME` and collection placeholders in `index.js`, then run `npm start`. MongoDB creates the database when data/collections are created.\n",
+          "extension": ".md"
+        },
+        {
+          "path": "index.js",
+          "content": "const { MongoClient } = require(\"mongodb\");\n\nconst MONGODB_URI = \"PLACEHOLDER_MONGODB_URI\";\nconst DATABASE_NAME = \"PLACEHOLDER_DATABASE_NAME\";\n\nasync function main() {\n  if (!MONGODB_URI) {\n    throw new Error(\"Set MONGODB_URI before running this example.\");\n  }\n  const client = new MongoClient(MONGODB_URI);\n  try {\n    await client.connect();\n    const database = client.db(DATABASE_NAME);\n    await database.createCollection(\"PLACEHOLDER_COLLECTION_1\");\n    await database.createCollection(\"PLACEHOLDER_COLLECTION_2\");\n    console.log(\"Database selected and collections created.\");\n    console.log(\"Collections:\", await database.listCollections().toArray());\n  } finally {\n    await client.close();\n  }\n}\nmain().catch(error => { console.error(error.message); process.exitCode = 1; });\n",
+          "extension": ".js"
+        },
+        {
+          "path": "package.json",
+          "content": "{\n  \"name\": \"program-13-mongodb-create\",\n  \"version\": \"1.0.0\",\n  \"private\": true,\n  \"main\": \"index.js\",\n  \"scripts\": {\n    \"start\": \"node index.js\"\n  },\n  \"dependencies\": {\n    \"mongodb\": \"4.1.0\"\n  }\n}",
+          "extension": ".json"
+        }
+      ],
+      "images": [
+        {
+          "src": "/images/program-13-output-1.jpg",
+          "name": "program-13-output-1.jpg",
+          "width": 1500,
+          "height": 300
+        }
+      ]
+    },
+    {
+      "number": 14,
+      "slug": "14-react-retrieve-mongodb",
+      "title": "Retrieving MongoDB Data with React",
+      "statement": "Write a React.js program to retrieve data from MongoDB.",
+      "aim": "To create a REST service using Express that retrieves documents from MongoDB, and a React application that displays the retrieved data.",
+      "description": "This program connects a React application to MongoDB through an Express REST service. The server retrieves documents from a collection and returns them as JSON. React fetches and displays the returned data in the user interface. Steps to be followed 1. Create folder 2. Inside folder, create folder restservice 3. Inside folder, create folder retrievedata //For REST Service 4. Open VS Code 5. Goto file->open folder, open and select folder \"restservice\" 6. Open terminal and execute: i. In College Proxy: npm config set proxy http://10.2.0.25:3128 ii. Run npm init -y iii. Run npm install express iv. Run npm install mongodb@4.1.0 v. Run npm install cors 7. Click new file in the explorer window 8. Name the file as index.js 9. Type the code in index.js file 10. Open webbrowser and check url : i. http://localhost:8080/retrieve //For React Display 11. Open VS Code 12. Goto file->open folder, open and select folder \"retrievedata\" 13. npm install -g create-react-app 14. npx create-react-app . //make sure folder 10 is empty 15. wait till installation completes and subfolders and files are created 16. Open src and open App.js file 17. Remove all statements from App.js file 18. Type the code in App.js file 19. npm start",
+      "instructions": [],
+      "tags": [],
+      "steps": [
+        "1. Create folder",
+        "2. Inside folder, create folder restservice",
+        "3. Inside folder, create folder retrievedata",
+        "//For REST Service",
+        "4. Open VS Code",
+        "5. Goto file->open folder, open and select folder \"restservice\"",
+        "6. Open terminal and execute:",
+        "i. In College Proxy: npm config set proxy http://10.2.0.25:3128",
+        "ii. Run npm init -y",
+        "iii. Run npm install express",
+        "iv. Run npm install mongodb@4.1.0",
+        "v. Run npm install cors",
+        "7. Click new file in the explorer window",
+        "8. Name the file as index.js",
+        "9. Type the code in index.js file",
+        "10. Open webbrowser and check url :",
+        "i. http://localhost:8080/retrieve",
+        "//For React Display",
+        "11. Open VS Code",
+        "12. Goto file->open folder, open and select folder \"retrievedata\"",
+        "13. npm install -g create-react-app",
+        "14. npx create-react-app . //make sure folder 10 is empty",
+        "15. wait till installation completes and subfolders and files are created",
+        "16. Open src and open App.js file",
+        "17. Remove all statements from App.js file",
+        "18. Type the code in App.js file",
+        "19. npm start"
+      ],
+      "files": [
+        {
+          "path": "README.md",
+          "content": "1. In `restservice`, replace MongoDB placeholders, run `npm install`, then `npm start`.\n2. In `retrievedata`, run `npm install`, then `npm start`.\n3. The React application retrieves documents from `http://localhost:8080/retrieve`.\n",
+          "extension": ".md"
+        },
+        {
+          "path": "restservice/index.js",
+          "content": "const express = require(\"express\");\nconst cors = require(\"cors\");\nconst { MongoClient } = require(\"mongodb\");\nconst app = express();\nconst PORT = 8080;\nconst MONGODB_URI = \"PLACEHOLDER_MONGODB_URI\";\nconst DATABASE_NAME = \"PLACEHOLDER_DATABASE_NAME\";\nconst COLLECTION_NAME = \"PLACEHOLDER_COLLECTION_NAME\";\napp.use(cors());\napp.use(express.json());\n\napp.get(\"/retrieve\", async (req, res) => {\n  if (!MONGODB_URI) return res.status(500).json({ error: \"Set MONGODB_URI in index.js before running this example.\" });\n  const client = new MongoClient(MONGODB_URI);\n  try {\n    await client.connect();\n    const documents = await client.db(DATABASE_NAME).collection(COLLECTION_NAME).find({}).toArray();\n    res.json(documents);\n  } catch (error) {\n    res.status(500).json({ error: \"Database retrieval failed.\" });\n  } finally {\n    await client.close();\n  }\n});\napp.listen(PORT, () => console.log(`REST service running at http://localhost:${PORT}`));\n",
+          "extension": ".js"
+        },
+        {
+          "path": "restservice/package.json",
+          "content": "{\n  \"name\": \"program-14-restservice\",\n  \"version\": \"1.0.0\",\n  \"private\": true,\n  \"main\": \"index.js\",\n  \"scripts\": {\n    \"start\": \"node index.js\"\n  },\n  \"dependencies\": {\n    \"cors\": \"^2.8.5\",\n    \"express\": \"^4.21.2\",\n    \"mongodb\": \"4.1.0\"\n  }\n}",
+          "extension": ".json"
+        },
+        {
+          "path": "retrievedata/README.md",
+          "content": "Run `npm install` and `npm start` in this directory. The development server opens the Retrieve MongoDB data application in a browser.\n",
+          "extension": ".md"
+        },
+        {
+          "path": "retrievedata/package.json",
+          "content": "{\n  \"name\": \"14-react-retrieve-mongodb-retrievedata\",\n  \"version\": \"1.0.0\",\n  \"private\": true,\n  \"dependencies\": {\n    \"@testing-library/jest-dom\": \"^6.6.3\",\n    \"@testing-library/react\": \"^16.1.0\",\n    \"@testing-library/user-event\": \"^14.5.2\",\n    \"react\": \"^18.3.1\",\n    \"react-dom\": \"^18.3.1\",\n    \"react-scripts\": \"5.0.1\",\n    \"web-vitals\": \"^2.1.4\"\n  },\n  \"scripts\": {\n    \"start\": \"react-scripts start\",\n    \"build\": \"react-scripts build\",\n    \"test\": \"react-scripts test\",\n    \"eject\": \"react-scripts eject\"\n  }\n}",
+          "extension": ".json"
+        },
+        {
+          "path": "retrievedata/public/index.html",
+          "content": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>Retrieve MongoDB data</title></head><body><noscript>JavaScript is required.</noscript><div id=\"root\"></div></body></html>",
+          "extension": ".html"
+        },
+        {
+          "path": "retrievedata/src/App.js",
+          "content": "import React, { useEffect, useState } from \"react\";\n\nfunction App() {\n  const [records, setRecords] = useState([]);\n  const [error, setError] = useState(\"\");\n  useEffect(() => {\n    fetch(\"http://localhost:8080/retrieve\")\n      .then(response => { if (!response.ok) throw new Error(\"Request failed\"); return response.json(); })\n      .then(setRecords)\n      .catch(() => setError(\"Could not retrieve records. Check the REST service and MongoDB configuration.\"));\n  }, []);\n  return <main className=\"panel\">\n    <h1>Retrieve Data from MongoDB</h1>\n    {error && <p role=\"alert\">{error}</p>}\n    {!error && <pre>{JSON.stringify(records, null, 2)}</pre>}\n  </main>;\n}\nexport default App;\n",
+          "extension": ".js"
+        },
+        {
+          "path": "retrievedata/src/index.css",
+          "content": "body { margin: 0; padding: 24px; font-family: Arial, sans-serif; color: #172033; background: #f3f6fa; } button, input, select { padding: 8px; margin: 5px; } .panel { background: white; padding: 18px; border-radius: 8px; max-width: 850px; }",
+          "extension": ".css"
+        },
+        {
+          "path": "retrievedata/src/index.js",
+          "content": "import React from \"react\";\nimport { createRoot } from \"react-dom/client\";\nimport App from \"./App\";\nimport \"./index.css\";\nconst root = createRoot(document.getElementById(\"root\"));\nroot.render(<React.StrictMode><App /></React.StrictMode>);\n",
+          "extension": ".js"
+        }
+      ],
+      "images": [
+        {
+          "src": "/images/program-14-output-1.jpg",
+          "name": "program-14-output-1.jpg",
+          "width": 1500,
+          "height": 375
+        }
+      ]
+    },
+    {
+      "number": 15,
+      "slug": "15-react-mongodb-crud",
+      "title": "MongoDB CRUD Operations with React",
+      "statement": "Write a React.js program to insert, update and delete data in MongoDB.",
+      "aim": "To create a REST service with insert, update, delete and retrieve operations on MongoDB, and a React application that performs these operations using a form and buttons.",
+      "description": "This program demonstrates CRUD operations on MongoDB through a REST service and a React interface. Users can enter data using a form, view existing records, update selected records and delete unwanted records through the application. Steps to be followed 1. Create folder 2. Inside folder create folder restservice and folder reactprogram //For REST Service 3. Open VS Code 4. Goto file->open folder, open and select folder \"restservice\" 5. Open terminal and execute: a. In College Proxy: npm config set proxy http://10.2.0.25:3128 b. Run npm init -y c. Run npm install express d. Run npm install mongodb@4.1.0 e. Run npm install cors f. Run npm install multer 6. Click new file in the explorer window 7. Name the file as index.js 8. Type the code in index.js file 9. Open webbrowser and check url : a. http://localhost:8080/retrieve For React Display 10. Open VS Code 11. Goto file->open folder, open and select folder \"retrievedata\" 12. npm install -g create-react-app 13. npx create-react-app . //make sure folder 10 is empty 14. Open src and open App.js file 15. Remove all statements from App.js file 16. Type the code in App.js file 17. npm start",
+      "instructions": [],
+      "tags": [],
+      "steps": [
+        "1. Create folder",
+        "2. Inside folder create folder restservice and folder reactprogram",
+        "//For REST Service",
+        "3. Open VS Code",
+        "4. Goto file->open folder, open and select folder \"restservice\"",
+        "5. Open terminal and execute:",
+        "a. In College Proxy: npm config set proxy http://10.2.0.25:3128",
+        "b. Run npm init -y",
+        "c. Run npm install express",
+        "d. Run npm install mongodb@4.1.0",
+        "e. Run npm install cors",
+        "f. Run npm install multer",
+        "6. Click new file in the explorer window",
+        "7. Name the file as index.js",
+        "8. Type the code in index.js file",
+        "9. Open webbrowser and check url :",
+        "a. http://localhost:8080/retrieve",
+        "For React Display",
+        "10. Open VS Code",
+        "11. Goto file->open folder, open and select folder \"retrievedata\"",
+        "12. npm install -g create-react-app",
+        "13. npx create-react-app . //make sure folder 10 is empty",
+        "14. Open src and open App.js file",
+        "15. Remove all statements from App.js file",
+        "16. Type the code in App.js file",
+        "17. npm start"
+      ],
+      "files": [
+        {
+          "path": "README.md",
+          "content": "1. In `restservice`, replace the MongoDB placeholders, then run `npm install` and `npm start`.\n2. In `reactprogram`, run `npm install` and `npm start`.\n3. The React client supports insert, retrieve, update and delete. The insert route also demonstrates file upload using Multer.\n4. Backend endpoints: `GET /retrieve`, `POST /insert`, `PUT /update/:id`, `DELETE /delete/:id`.\n",
+          "extension": ".md"
+        },
+        {
+          "path": "reactprogram/README.md",
+          "content": "Run `npm install` and `npm start` in this directory. The development server opens the MongoDB CRUD React client application in a browser.\n",
+          "extension": ".md"
+        },
+        {
+          "path": "reactprogram/package.json",
+          "content": "{\n  \"name\": \"15-react-mongodb-crud-reactprogram\",\n  \"version\": \"1.0.0\",\n  \"private\": true,\n  \"dependencies\": {\n    \"@testing-library/jest-dom\": \"^6.6.3\",\n    \"@testing-library/react\": \"^16.1.0\",\n    \"@testing-library/user-event\": \"^14.5.2\",\n    \"react\": \"^18.3.1\",\n    \"react-dom\": \"^18.3.1\",\n    \"react-scripts\": \"5.0.1\",\n    \"web-vitals\": \"^2.1.4\"\n  },\n  \"scripts\": {\n    \"start\": \"react-scripts start\",\n    \"build\": \"react-scripts build\",\n    \"test\": \"react-scripts test\",\n    \"eject\": \"react-scripts eject\"\n  }\n}",
+          "extension": ".json"
+        },
+        {
+          "path": "reactprogram/public/index.html",
+          "content": "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><title>MongoDB CRUD React client</title></head><body><noscript>JavaScript is required.</noscript><div id=\"root\"></div></body></html>",
+          "extension": ".html"
+        },
+        {
+          "path": "reactprogram/src/App.js",
+          "content": "import React, { useCallback, useEffect, useState } from \"react\";\n\nconst API = \"http://localhost:8080\";\n\nfunction App() {\n  const [records, setRecords] = useState([]);\n  const [title, setTitle] = useState(\"\");\n  const [description, setDescription] = useState(\"\");\n  const [editingId, setEditingId] = useState(\"\");\n  const [file, setFile] = useState(null);\n  const [message, setMessage] = useState(\"\");\n\n  const loadRecords = useCallback(() => {\n    fetch(`${API}/retrieve`)\n      .then(response => { if (!response.ok) throw new Error(\"Unable to retrieve records\"); return response.json(); })\n      .then(setRecords)\n      .catch(() => setMessage(\"Could not load records. Check the backend and database configuration.\"));\n  }, []);\n\n  useEffect(() => { loadRecords(); }, [loadRecords]);\n\n  async function saveRecord(event) {\n    event.preventDefault();\n    try {\n      let response;\n      if (editingId) {\n        response = await fetch(`${API}/update/${editingId}`, {\n          method: \"PUT\", headers: { \"Content-Type\": \"application/json\" },\n          body: JSON.stringify({ title, description })\n        });\n      } else {\n        const formData = new FormData();\n        formData.append(\"title\", title);\n        formData.append(\"description\", description);\n        if (file) formData.append(\"file\", file);\n        response = await fetch(`${API}/insert`, { method: \"POST\", body: formData });\n      }\n      const result = await response.json();\n      if (!response.ok) throw new Error(result.error || \"Operation failed\");\n      setMessage(result.message || \"Operation completed.\");\n      setTitle(\"\"); setDescription(\"\"); setEditingId(\"\"); setFile(null);\n      loadRecords();\n    } catch (error) { setMessage(error.message); }\n  }\n\n  function beginEdit(record) {\n    setEditingId(record._id); setTitle(record.title || \"\"); setDescription(record.description || \"\");\n  }\n\n  async function deleteRecord(id) {\n    try {\n      const response = await fetch(`${API}/delete/${id}`, { method: \"DELETE\" });\n      const result = await response.json();\n      if (!response.ok) throw new Error(result.error || \"Delete failed\");\n      setMessage(result.message); loadRecords();\n    } catch (error) { setMessage(error.message); }\n  }\n\n  return <main className=\"panel\">\n    <h1>MongoDB Insert, Update and Delete</h1>\n    <form onSubmit={saveRecord}>\n      <div><label htmlFor=\"title\">Title:</label><input id=\"title\" value={title} onChange={event => setTitle(event.target.value)} placeholder=\"PLACEHOLDER_TITLE\" required /></div>\n      <div><label htmlFor=\"description\">Description:</label><input id=\"description\" value={description} onChange={event => setDescription(event.target.value)} placeholder=\"PLACEHOLDER_DESCRIPTION\" required /></div>\n      {!editingId && <div><label htmlFor=\"file\">Optional file:</label><input id=\"file\" type=\"file\" onChange={event => setFile(event.target.files[0] || null)} /></div>}\n      <button type=\"submit\">{editingId ? \"Update record\" : \"Insert record\"}</button>\n      {editingId && <button type=\"button\" onClick={() => { setEditingId(\"\"); setTitle(\"\"); setDescription(\"\"); }}>Cancel edit</button>}\n    </form>\n    <p role=\"status\">{message}</p>\n    <h2>Stored Records</h2>\n    {records.map(record => <article key={record._id} style={{borderTop:\"1px solid #ccd\",padding:\"10px 0\"}}>\n      <strong>{record.title}</strong><p>{record.description}</p>\n      <button onClick={() => beginEdit(record)}>Edit</button>\n      <button onClick={() => deleteRecord(record._id)}>Delete</button>\n    </article>)}\n  </main>;\n}\nexport default App;\n",
+          "extension": ".js"
+        },
+        {
+          "path": "reactprogram/src/index.css",
+          "content": "body { margin: 0; padding: 24px; font-family: Arial, sans-serif; color: #172033; background: #f3f6fa; } button, input, select { padding: 8px; margin: 5px; } .panel { background: white; padding: 18px; border-radius: 8px; max-width: 850px; }",
+          "extension": ".css"
+        },
+        {
+          "path": "reactprogram/src/index.js",
+          "content": "import React from \"react\";\nimport { createRoot } from \"react-dom/client\";\nimport App from \"./App\";\nimport \"./index.css\";\nconst root = createRoot(document.getElementById(\"root\"));\nroot.render(<React.StrictMode><App /></React.StrictMode>);\n",
+          "extension": ".js"
+        },
+        {
+          "path": "restservice/index.js",
+          "content": "const express = require(\"express\");\nconst cors = require(\"cors\");\nconst multer = require(\"multer\");\nconst { MongoClient, ObjectId } = require(\"mongodb\");\nconst app = express();\nconst PORT = 8080;\nconst MONGODB_URI = \"PLACEHOLDER_MONGODB_URI\";\nconst DATABASE_NAME = \"PLACEHOLDER_DATABASE_NAME\";\nconst COLLECTION_NAME = \"PLACEHOLDER_COLLECTION_NAME\";\nconst upload = multer({ dest: \"uploads/\" });\n\napp.use(cors());\napp.use(express.json());\n\nasync function withCollection(callback) {\n  if (!MONGODB_URI) throw new Error(\"Set MONGODB_URI in index.js before running this example.\");\n  const client = new MongoClient(MONGODB_URI);\n  await client.connect();\n  try { return await callback(client.db(DATABASE_NAME).collection(COLLECTION_NAME)); }\n  finally { await client.close(); }\n}\n\napp.get(\"/retrieve\", async (req, res) => {\n  try {\n    const documents = await withCollection(collection => collection.find({}).toArray());\n    res.json(documents);\n  } catch (error) { res.status(500).json({ error: error.message }); }\n});\n\napp.post(\"/insert\", upload.single(\"file\"), async (req, res) => {\n  try {\n    const document = { title: req.body.title || \"PLACEHOLDER_TITLE\", description: req.body.description || \"PLACEHOLDER_DESCRIPTION\" };\n    if (req.file) document.uploadedFileName = req.file.filename;\n    const result = await withCollection(collection => collection.insertOne(document));\n    res.status(201).json({ message: \"Record inserted.\", insertedId: result.insertedId });\n  } catch (error) { res.status(500).json({ error: error.message }); }\n});\n\napp.put(\"/update/:id\", async (req, res) => {\n  try {\n    if (!ObjectId.isValid(req.params.id)) return res.status(400).json({ error: \"Invalid record id.\" });\n    const update = {};\n    if (typeof req.body.title === \"string\") update.title = req.body.title;\n    if (typeof req.body.description === \"string\") update.description = req.body.description;\n    const result = await withCollection(collection => collection.updateOne({ _id: new ObjectId(req.params.id) }, { $set: update }));\n    res.json({ message: \"Update operation completed.\", matchedCount: result.matchedCount, modifiedCount: result.modifiedCount });\n  } catch (error) { res.status(500).json({ error: error.message }); }\n});\n\napp.delete(\"/delete/:id\", async (req, res) => {\n  try {\n    if (!ObjectId.isValid(req.params.id)) return res.status(400).json({ error: \"Invalid record id.\" });\n    const result = await withCollection(collection => collection.deleteOne({ _id: new ObjectId(req.params.id) }));\n    res.json({ message: \"Delete operation completed.\", deletedCount: result.deletedCount });\n  } catch (error) { res.status(500).json({ error: error.message }); }\n});\n\napp.listen(PORT, () => console.log(`CRUD REST service running at http://localhost:${PORT}`));\n",
+          "extension": ".js"
+        },
+        {
+          "path": "restservice/package.json",
+          "content": "{\n  \"name\": \"program-15-restservice\",\n  \"version\": \"1.0.0\",\n  \"private\": true,\n  \"main\": \"index.js\",\n  \"scripts\": {\n    \"start\": \"node index.js\"\n  },\n  \"dependencies\": {\n    \"cors\": \"^2.8.5\",\n    \"express\": \"^4.21.2\",\n    \"mongodb\": \"4.1.0\",\n    \"multer\": \"^1.4.5-lts.1\"\n  }\n}",
+          "extension": ".json"
+        }
+      ],
+      "images": [
+        {
+          "src": "/images/program-15-output-1.jpg",
+          "name": "program-15-output-1.jpg",
+          "width": 1500,
+          "height": 660
+        }
+      ]
+    }
+  ]
+}
