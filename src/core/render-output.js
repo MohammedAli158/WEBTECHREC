@@ -6,7 +6,6 @@ const CONTENT_W = W - PAD * 2;
 const SERIF = "Georgia, 'Times New Roman', serif";
 const SANS = 'Arial, Helvetica, sans-serif';
 const MONO = "Consolas, 'Courier New', monospace";
-const CHROME = "'Segoe UI', Arial, sans-serif";
 
 const THEMES = [
   { band: '#1d3557', accent: '#457b9d', soft: '#e8f1f8' },
@@ -56,7 +55,7 @@ function wrapLines(value, maxWidth, size, family) {
 }
 
 function newCtx() {
-  return { y: 0, parts: [], bg: '#ffffff', chrome: false };
+  return { y: 0, parts: [], bg: '#ffffff' };
 }
 
 function rect(ctx, x, y, w, h, { fill = '#ffffff', stroke = 'none', sw = 0, rx = 0 } = {}) {
@@ -69,20 +68,6 @@ function line(ctx, x1, y1, x2, y2, { stroke = '#cbd5e1', sw = 2 } = {}) {
 
 function text(ctx, x, y, value, { size = 30, fill = '#111827', weight = 'normal', family = SERIF, anchor = 'start', italic = false } = {}) {
   ctx.parts.push(`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-family="${family}" font-size="${size}" font-weight="${weight}" fill="${fill}" text-anchor="${anchor}"${italic ? ' font-style="italic"' : ''}>${esc(value)}</text>`);
-}
-
-function drawChrome(ctx, screen) {
-  const height = 96;
-  rect(ctx, 0, 0, W, height, { fill: '#e8eaed' });
-  const dots = ['#f87171', '#fbbf24', '#34d399'];
-  dots.forEach((color, index) => {
-    ctx.parts.push(`<circle cx="${44 + index * 34}" cy="${height / 2}" r="11" fill="${color}"/>`);
-  });
-  rect(ctx, 170, 22, W - 340, height - 44, { fill: '#ffffff', stroke: '#d2d6db', sw: 2, rx: 26 });
-  text(ctx, 206, height / 2 + 9, screen.url || 'localhost', { size: 26, fill: '#3c4043', family: CHROME });
-  text(ctx, W - 198, height / 2 + 9, '\u22EF', { size: 30, fill: '#5f6368', family: CHROME, anchor: 'end' });
-  ctx.y = height;
-  ctx.chrome = true;
 }
 
 function blockBand(ctx, block, theme) {
@@ -199,6 +184,16 @@ function blockButtons(ctx, block, theme) {
 }
 
 function blockImage(ctx, block, theme) {
+  if (block.campus?.src) {
+    const maxWidth = Math.min(CONTENT_W, 960);
+    const ratio = block.campus.height && block.campus.width ? block.campus.height / block.campus.width : 0.655;
+    const width = maxWidth;
+    const height = Math.round(width * ratio);
+    const x = PAD + (CONTENT_W - width) / 2;
+    ctx.parts.push(`<image x="${x.toFixed(1)}" y="${ctx.y.toFixed(1)}" width="${width.toFixed(1)}" height="${height.toFixed(1)}" preserveAspectRatio="xMidYMid meet" href="${block.campus.src}"/>`);
+    ctx.y += height + 30;
+    return;
+  }
   const height = block.height || 320;
   const width = Math.min(CONTENT_W, 1160);
   const x = PAD + (CONTENT_W - width) / 2;
@@ -260,8 +255,6 @@ function renderBlocks(ctx, blocks, theme) {
 }
 
 function layoutBrowser(ctx, screen) {
-  drawChrome(ctx, screen);
-  ctx.y += 40;
   renderBlocks(ctx, screen.blocks, screen.theme);
   ctx.y += PAD;
 }
@@ -561,8 +554,48 @@ async function rasterizeSvg(svg, width, height) {
   }
 }
 
+let campusImagePromise = null;
+
+function loadCampusImage() {
+  if (!campusImagePromise) {
+    campusImagePromise = (async () => {
+      try {
+        const response = await fetch(new URL('../data/images/campus.jpg', import.meta.url));
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const blob = await response.blob();
+        const src = await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = () => reject(reader.error);
+          reader.readAsDataURL(blob);
+        });
+        const size = await new Promise((resolve) => {
+          const image = new Image();
+          image.onload = () => resolve({ width: image.naturalWidth, height: image.naturalHeight });
+          image.onerror = () => resolve({ width: 600, height: 393 });
+          image.src = src;
+        });
+        return { src, width: size.width, height: size.height };
+      } catch (error) {
+        console.error('Could not load the campus image.', error);
+        return null;
+      }
+    })();
+  }
+  return campusImagePromise;
+}
+
 export async function renderProgramImages(program, profile, rng, generation) {
+  const campus = await loadCampusImage();
   const screens = buildProgramScreens(program, profile, rng, generation);
+  if (campus) {
+    for (const screen of screens) {
+      if (!Array.isArray(screen.blocks)) continue;
+      for (const block of screen.blocks) {
+        if (block.type === 'image' && block.label === 'campus.jpg') block.campus = campus;
+      }
+    }
+  }
   const images = [];
   for (const screen of screens) {
     const { svg, width, height } = buildScreenshotSvg(screen);
