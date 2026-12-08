@@ -1,157 +1,109 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#101827" />
-    <meta name="description" content="A browser-based Web Technologies lab record generator with randomized wording and personalized source code." />
-    <title>Record Lab — Web Technologies Record Simulator</title>
-  </head>
-  <body>
-    <div id="app">
-      <header class="topbar">
-        <a class="brand" href="#top" aria-label="Record Lab home">
-          <span class="brand-mark">R</span>
-          <span>record<span class="brand-light">lab</span></span>
-        </a>
-        <div class="topbar-note"><span class="status-dot"></span> Local generation · No account needed</div>
-      </header>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1020" />
+  <title>Record Lab</title>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top"><span class="brand-mark">R</span>record<span class="brand-accent">lab</span></a>
+    <span class="topbar-status"><i></i> PRIVATE · LOCAL</span>
+  </header>
 
-      <main id="top" class="page-shell">
-        <section class="hero">
-          <div class="hero-copy">
-            <p class="eyebrow">WEB TECHNOLOGIES / LAB RECORD SIMULATOR</p>
-            <h1>One record.<br /><span>Many variations.</span></h1>
-            <p class="hero-text">Enter your details once. Generate a personalized 15-program record with freshly varied explanations, randomized example values, and matching source files.</p>
-            <div class="hero-facts">
-              <div><strong>15</strong><span>programs</span></div>
-              <div><strong>36</strong><span>placeholder types</span></div>
-              <div><strong>19</strong><span>reference outputs</span></div>
+  <main id="top" class="page-shell">
+    <section class="intro">
+      <div><span class="eyebrow">WEB TECHNOLOGIES</span><h1>Record <span>Simulator</span></h1></div>
+      <div class="random-note"><span class="random-icon">✳</span><span><b>Randomized every time</b><small>Fresh wording · New sample values · Same program structure</small></span></div>
+    </section>
+
+    <div class="workspace-grid">
+      <section class="form-panel panel">
+        <div class="panel-heading"><div><span class="step-label">01</span><h2>Your details</h2></div><span class="required-note">* REQUIRED</span></div>
+        <form id="record-form">
+          <fieldset class="field-group">
+            <legend>Student details</legend>
+            <div class="field-grid">
+              <label class="field full"><span>Full name <em>*</em></span><input name="fullName" id="fullName" required maxlength="80" placeholder="Your full name" autocomplete="name" /></label>
+              <label class="field"><span>Roll number <em>*</em></span><input name="rollNumber" id="rollNumber" required maxlength="40" placeholder="1234-23-456-789" /></label>
+              <label class="field"><span>Branch <em>*</em></span><input name="branch" required maxlength="60" placeholder="CSE" /></label>
+              <label class="field"><span>Semester</span><input name="semester" maxlength="20" placeholder="VI" /></label>
+              <label class="field"><span>Academic year</span><input name="academicYear" maxlength="30" placeholder="2026–2027" /></label>
+              <label class="field full"><span>College / institution <em>*</em></span><input name="college" required maxlength="120" placeholder="College name" /></label>
+              <label class="field"><span>Subject</span><input name="subject" maxlength="80" value="Web Technologies" /></label>
+              <label class="field"><span>Subject code</span><input name="subjectCode" maxlength="30" placeholder="Optional" /></label>
+              <label class="field"><span>Faculty name</span><input name="faculty" maxlength="80" placeholder="Optional" /></label>
+              <label class="field"><span>Submission date</span><input name="submissionDate" type="date" /></label>
             </div>
-          </div>
-          <div class="hero-art" aria-hidden="true">
-            <div class="art-card art-back"><span>OUTPUT / 15</span><i></i><i></i><i></i></div>
-            <div class="art-card art-front"><div class="art-top"><b>WT</b><span>RECORD</span><span class="art-dot"></span></div><div class="art-lines"><i></i><i></i><i></i><i></i></div><div class="art-chip">NEW GENERATION</div><div class="art-number">#<b>01</b></div></div>
-          </div>
-        </section>
+          </fieldset>
 
-        <div class="workspace-grid">
-          <section class="form-panel panel">
-            <div class="panel-heading">
-              <div><p class="eyebrow">01 / YOUR INPUT</p><h2>Student details</h2></div>
-              <span class="step-count">15 PROGRAMS</span>
+          <details class="advanced-group" open>
+            <summary>Program details <span>＋</span></summary>
+            <div class="field-grid details-grid">
+              <label class="field"><span>Email</span><input name="email" type="email" maxlength="120" placeholder="student@example.com" /></label>
+              <label class="field"><span>Phone</span><input name="phone" inputmode="tel" maxlength="20" placeholder="Phone number" /></label>
+              <label class="field full"><span>Project title</span><input name="projectTitle" maxlength="100" value="Web Technologies Demonstration" /></label>
+              <label class="field full"><span>Website description</span><textarea name="websiteDescription" rows="2" maxlength="240">A small academic project created to demonstrate web development concepts and interactive features.</textarea></label>
+              <label class="field full"><span>Footer text</span><input name="footerText" maxlength="140" placeholder="Optional" /></label>
+              <label class="field"><span>Course option 1</span><input name="option1" maxlength="50" value="Computer Science" /></label>
+              <label class="field"><span>Course option 2</span><input name="option2" maxlength="50" value="Information Technology" /></label>
+              <label class="field"><span>List item 1</span><input name="item1" maxlength="50" value="HTML" /></label>
+              <label class="field"><span>List item 2</span><input name="item2" maxlength="50" value="CSS" /></label>
+              <label class="field"><span>List item 3</span><input name="item3" maxlength="50" value="JavaScript" /></label>
+              <label class="field"><span>Preference 1</span><input name="preference1" maxlength="50" value="Reading" /></label>
+              <label class="field"><span>Preference 2</span><input name="preference2" maxlength="50" value="Sports" /></label>
+              <label class="field full"><span>Event / form text</span><input name="eventText" maxlength="140" value="I am exploring interactive web technologies." /></label>
             </div>
-            <p class="panel-intro">Required identity fields personalize the front page and all matching examples. Additional values are grouped below by how the original programs use them.</p>
+          </details>
 
-            <form id="record-form">
-              <fieldset class="field-group">
-                <legend><span class="legend-index">A</span> Student profile</legend>
-                <div class="field-grid">
-                  <label class="field full"><span>Full name <em>*</em></span><input name="fullName" id="fullName" required maxlength="80" placeholder="Enter your full name" autocomplete="name" /></label>
-                  <label class="field"><span>Roll number <em>*</em></span><input name="rollNumber" id="rollNumber" required maxlength="40" placeholder="e.g. 1234-23-456-789" /></label>
-                  <label class="field"><span>Branch / department <em>*</em></span><input name="branch" required maxlength="60" placeholder="e.g. CSE" /></label>
-                  <label class="field"><span>Semester</span><input name="semester" maxlength="20" placeholder="e.g. VI" /></label>
-                  <label class="field"><span>Academic year</span><input name="academicYear" maxlength="30" placeholder="e.g. 2026–2027" /></label>
-                  <label class="field full"><span>College / institution <em>*</em></span><input name="college" required maxlength="120" placeholder="Enter your college name" /></label>
-                  <label class="field"><span>Subject / course <em>*</em></span><input name="subject" required maxlength="80" value="Web Technologies" /></label>
-                  <label class="field"><span>Subject code</span><input name="subjectCode" maxlength="30" placeholder="Optional" /></label>
-                  <label class="field"><span>Faculty name</span><input name="faculty" maxlength="80" placeholder="Optional" /></label>
-                  <label class="field"><span>Submission date</span><input name="submissionDate" type="date" /></label>
-                </div>
-              </fieldset>
-
-              <fieldset class="field-group">
-                <legend><span class="legend-index">B</span> Details used inside the programs</legend>
-                <div class="field-grid">
-                  <label class="field"><span>Email address</span><input name="email" type="email" maxlength="120" placeholder="student@example.com" /></label>
-                  <label class="field"><span>Phone number</span><input name="phone" inputmode="tel" maxlength="20" placeholder="10-digit phone number" /></label>
-                  <label class="field full"><span>Website / project title</span><input name="projectTitle" maxlength="100" value="Web Technologies Demonstration" /></label>
-                  <label class="field full"><span>Website description</span><textarea name="websiteDescription" rows="2" maxlength="240">A small academic project created to demonstrate web development concepts and interactive features.</textarea></label>
-                  <label class="field full"><span>Footer text</span><input name="footerText" maxlength="140" placeholder="Leave blank to create a personalized footer" /></label>
-                  <label class="field"><span>Course option 1</span><input name="option1" maxlength="50" value="Computer Science" /></label>
-                  <label class="field"><span>Course option 2</span><input name="option2" maxlength="50" value="Information Technology" /></label>
-                  <label class="field"><span>List item 1</span><input name="item1" maxlength="50" value="HTML" /></label>
-                  <label class="field"><span>List item 2</span><input name="item2" maxlength="50" value="CSS" /></label>
-                  <label class="field"><span>List item 3</span><input name="item3" maxlength="50" value="JavaScript" /></label>
-                  <label class="field"><span>Preference 1</span><input name="preference1" maxlength="50" value="Reading" /></label>
-                  <label class="field"><span>Preference 2</span><input name="preference2" maxlength="50" value="Sports" /></label>
-                  <label class="field full"><span>Short event / form text</span><input name="eventText" maxlength="140" value="I am exploring interactive web technologies." /></label>
-                </div>
-              </fieldset>
-
-              <details class="advanced-group">
-                <summary><span><span class="legend-index">C</span> Additional example records and marks</span><small>Optional · used in Programs 9 and 12</small></summary>
-                <div class="field-grid details-grid">
-                  <p class="subsection-label full">Second sample record</p>
-                  <label class="field"><span>Student 2 name</span><input name="student2Name" maxlength="80" value="Participant Two" /></label>
-                  <label class="field"><span>Student 2 roll number</span><input name="student2Roll" maxlength="40" value="SAMPLE-ROLL-02" /></label>
-                  <label class="field"><span>Student 2 subject</span><input name="student2Subject" maxlength="80" value="Web Technologies" /></label>
-                  <label class="field"><span>Student 2 internal marks</span><input name="student2Internal" type="number" min="0" max="100" value="34" /></label>
-                  <label class="field"><span>Student 2 external marks</span><input name="student2External" type="number" min="0" max="100" value="82" /></label>
-                  <p class="subsection-label full">Third sample record (MVC example)</p>
-                  <label class="field"><span>Student 3 name</span><input name="student3Name" maxlength="80" value="Participant Three" /></label>
-                  <label class="field"><span>Student 3 roll number</span><input name="student3Roll" maxlength="40" value="SAMPLE-ROLL-03" /></label>
-                  <label class="field"><span>Student 3 subject</span><input name="student3Subject" maxlength="80" value="Web Technologies" /></label>
-                  <label class="field"><span>Your internal marks</span><input name="student1Internal" type="number" min="0" max="100" value="36" /></label>
-                  <label class="field"><span>Your external marks</span><input name="student1External" type="number" min="0" max="100" value="88" /></label>
-                </div>
-              </details>
-
-              <details class="advanced-group">
-                <summary><span><span class="legend-index">D</span> File-system and database values</span><small>Local defaults are safe for a lab demo</small></summary>
-                <div class="field-grid details-grid">
-                  <label class="field full"><span>Initial file content (Program 7)</span><input name="initialContent" maxlength="180" value="Initial content for the Web Technologies file exercise." /></label>
-                  <label class="field full"><span>Written file content</span><input name="writtenContent" maxlength="180" value="This text was written with the Node.js file system module." /></label>
-                  <label class="field full"><span>Appended file content</span><input name="appendedContent" maxlength="180" value="Additional content appended during the demonstration." /></label>
-                  <label class="field full"><span>MongoDB connection URI</span><input name="mongoUri" maxlength="240" value="mongodb://127.0.0.1:27017" spellcheck="false" /></label>
-                  <label class="field"><span>Database name</span><input name="databaseName" maxlength="60" placeholder="Auto-generated from roll number" /></label>
-                  <label class="field"><span>Collection name</span><input name="collectionName" maxlength="60" value="students" /></label>
-                  <label class="field"><span>Second collection</span><input name="collection2" maxlength="60" value="courses" /></label>
-                  <label class="field"><span>Demo password</span><input name="demoPassword" type="password" maxlength="60" value="LabDemo_2026!" autocomplete="new-password" /></label>
-                </div>
-                <p class="security-note"><span>!</span> Do not enter a real account password or production database credential. Values are processed in your browser and will be included in the downloaded source files where the lab examples require them.</p>
-              </details>
-
-              <div class="form-actions">
-                <button class="primary-button" type="submit"><span>Generate record</span><b>↗</b></button>
-                <p>Same details, different copy. Every generation uses a new random seed.</p>
-              </div>
-            </form>
-          </section>
-
-          <aside class="preview-panel panel">
-            <div class="panel-heading preview-heading">
-              <div><p class="eyebrow">02 / GENERATED RECORD</p><h2>Live preview</h2></div>
-              <span class="preview-state" id="preview-state"><i></i> Waiting</span>
+          <details class="advanced-group">
+            <summary>Sample students & marks <span>＋</span></summary>
+            <div class="field-grid details-grid">
+              <label class="field"><span>Student 2 name</span><input name="student2Name" maxlength="80" value="Participant Two" /></label>
+              <label class="field"><span>Student 2 roll number</span><input name="student2Roll" maxlength="40" value="SAMPLE-ROLL-02" /></label>
+              <label class="field"><span>Student 2 subject</span><input name="student2Subject" maxlength="80" value="Web Technologies" /></label>
+              <label class="field"><span>Student 2 internal</span><input name="student2Internal" type="number" min="0" max="100" value="34" /></label>
+              <label class="field"><span>Student 2 external</span><input name="student2External" type="number" min="0" max="100" value="82" /></label>
+              <label class="field"><span>Student 3 name</span><input name="student3Name" maxlength="80" value="Participant Three" /></label>
+              <label class="field"><span>Student 3 roll number</span><input name="student3Roll" maxlength="40" value="SAMPLE-ROLL-03" /></label>
+              <label class="field"><span>Student 3 subject</span><input name="student3Subject" maxlength="80" value="Web Technologies" /></label>
+              <label class="field"><span>Your internal marks</span><input name="student1Internal" type="number" min="0" max="100" value="36" /></label>
+              <label class="field"><span>Your external marks</span><input name="student1External" type="number" min="0" max="100" value="88" /></label>
             </div>
-            <div class="empty-state" id="empty-state">
-              <div class="empty-icon"><span></span><span></span><span></span></div>
-              <h3>Your record starts here</h3>
-              <p>Fill in your details and generate a copy. The preview will show the randomized wording and program structure before you export it.</p>
-              <div class="empty-meta"><span>15 programs included</span><span>DOCX + source ZIP</span></div>
+          </details>
+
+          <details class="advanced-group">
+            <summary>Files & database <span>＋</span></summary>
+            <div class="field-grid details-grid">
+              <label class="field full"><span>Initial file content</span><input name="initialContent" maxlength="180" value="Initial content for the Web Technologies file exercise." /></label>
+              <label class="field full"><span>Written file content</span><input name="writtenContent" maxlength="180" value="This text was written with the Node.js file system module." /></label>
+              <label class="field full"><span>Appended file content</span><input name="appendedContent" maxlength="180" value="Additional content appended during the demonstration." /></label>
+              <label class="field full"><span>MongoDB URI</span><input name="mongoUri" maxlength="240" value="mongodb://127.0.0.1:27017" spellcheck="false" /></label>
+              <label class="field"><span>Database name</span><input name="databaseName" maxlength="60" placeholder="Auto from roll number" /></label>
+              <label class="field"><span>Collection name</span><input name="collectionName" maxlength="60" value="students" /></label>
+              <label class="field"><span>Second collection</span><input name="collection2" maxlength="60" value="courses" /></label>
+              <label class="field"><span>Demo password</span><input name="demoPassword" type="password" maxlength="60" value="LabDemo_2026!" autocomplete="new-password" /></label>
             </div>
-            <div id="preview-content" class="preview-content" hidden></div>
-            <div id="download-area" class="download-area" hidden>
-              <button class="download-button" id="download-docx" type="button"><span class="download-icon">↓</span><span><b>Download Word document</b><small>Editable .docx file</small></span></button>
-              <button class="secondary-download" id="download-zip" type="button"><span>Download personalized source ZIP</span><span>↗</span></button>
-              <p class="download-footnote">Your generated details are not sent to a server. Keep the downloaded files private.</p>
-            </div>
-          </aside>
+          </details>
+
+          <button class="primary-button" type="submit"><span>Generate record</span><b>↗</b></button>
+        </form>
+      </section>
+
+      <aside class="preview-panel panel">
+        <div class="panel-heading"><div><span class="step-label">02</span><h2>Preview</h2></div><span class="preview-state" id="preview-state"><i></i> WAITING</span></div>
+        <div class="empty-state" id="empty-state"><div class="preview-placeholder"><i></i><i></i><i></i></div><span>YOUR RECORD WILL APPEAR HERE</span></div>
+        <div id="preview-content" class="preview-content" hidden></div>
+        <div id="download-area" class="download-area" hidden>
+          <button class="download-button" id="download-docx" type="button"><span class="download-icon">↓</span><span><b>Download Word document</b><small>.docx</small></span></button>
+          <button class="secondary-download" id="download-zip" type="button"><span>Download source ZIP</span><span>↗</span></button>
         </div>
-
-        <section class="how-it-works">
-          <div><p class="eyebrow">THE RANDOMIZATION ENGINE</p><h2>What changes on each generation?</h2></div>
-          <div class="random-grid">
-            <article><span class="random-symbol">Aa</span><h3>Wording</h3><p>Aim, description, instruction phrasing, headings and sample messages are selected from varied alternatives without changing the technical meaning.</p></article>
-            <article><span class="random-symbol">#</span><h3>Generated values</h3><p>The lucky number, generation identifier and selected greeting vary each time the same student details are submitted.</p></article>
-            <article><span class="random-symbol">{ }</span><h3>Personalized code</h3><p>Placeholders in the 15 program folders are replaced with the form values, then packaged for download with the record.</p></article>
-          </div>
-        </section>
-
-        <footer class="footer"><span>RECORD LAB / WEB TECHNOLOGIES</span><span>Built for local, browser-side generation</span></footer>
-      </main>
+      </aside>
     </div>
-    <script src="/vendor/jszip.min.js"></script>
-    <script type="module" src="/src/main.js"></script>
-  </body>
+    <footer class="footer"><span>RECORD LAB</span><span>15 PROGRAMS · LOCAL GENERATION</span></footer>
+  </main>
+  <script src="/vendor/jszip.min.js"></script>
+  <script type="module" src="/src/main.js"></script>
+</body>
 </html>
