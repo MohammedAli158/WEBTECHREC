@@ -176,7 +176,7 @@ export const BANKS = {
     'Follow the menu on the left to view the other pages and the material available for each section.',
   ],
   featureLabels: ['Structured layout', 'External stylesheet', 'Responsive design', 'Flexible grid system', 'Reusable styling', 'Clean typography', 'Consistent spacing', 'Accessible markup'],
-  footerNotes: ['Copyright {year} — All rights reserved.', '© {year} {org}. All rights reserved.', 'Designed for academic demonstration · {year}', '{org} · {year}'],
+  footerNotes: ['{org}'],
   suspiciousSources: ['Abdul', 'Sehkan', 'Alisha'],
 };
 

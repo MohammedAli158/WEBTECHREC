@@ -6,6 +6,14 @@ export async function makeSourceZip(generation) {
   for (const program of generation.programs) {
     const folder = root.folder(program.slug);
     for (const file of program.personalizedFiles) folder.file(file.path, file.content);
+    if (program.number === 1 || program.number === 2) {
+      try {
+        const response = await fetch(new URL('../data/images/campus.jpg', import.meta.url));
+        if (response.ok) folder.file('college.jpg', new Uint8Array(await response.arrayBuffer()));
+      } catch {
+        // The campus photo is optional for the source archive.
+      }
+    }
   }
 
   const guide = `# Personalized Web Technologies Lab Programs\n\n` +

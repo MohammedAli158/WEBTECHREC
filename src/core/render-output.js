@@ -201,7 +201,6 @@ function blockImage(ctx, block, theme) {
   ctx.parts.push(`<circle cx="${x + width * 0.72}" cy="${ctx.y + height * 0.34}" r="${height * 0.26}" fill="${theme.accent}" opacity="0.35"/>`);
   ctx.parts.push(`<circle cx="${x + width * 0.28}" cy="${ctx.y + height * 0.72}" r="${height * 0.3}" fill="${theme.band}" opacity="0.18"/>`);
   ctx.parts.push(`<path d="M ${x} ${ctx.y + height * 0.82} Q ${x + width * 0.25} ${ctx.y + height * 0.5} ${x + width * 0.5} ${ctx.y + height * 0.82} T ${x + width} ${ctx.y + height * 0.66} V ${ctx.y + height} H ${x} Z" fill="${theme.band}" opacity="0.22"/>`);
-  text(ctx, x + width / 2, ctx.y + height / 2 + 10, block.label || 'image', { size: 26, fill: '#41506a', family: SANS, anchor: 'middle' });
   ctx.y += height + 30;
 }
 
@@ -309,7 +308,7 @@ export function buildProgramScreens(program, profile, rng, generation) {
   const theme = pick(rng, THEMES);
   const org = profile.college || profile.projectTitle || 'Our Institute';
   const year = new Date().getFullYear();
-  const footer = profile.footerText || `\u00A9 ${year} ${org}. All rights reserved.`;
+  const footer = profile.footerText || org;
   const firstName = profile.firstName || profile.fullName.split(/\s+/)[0] || 'Student';
   const branch = profile.branch || pick(rng, BANKS.departments);
   const port = pick(rng, [3000, 5000, 8080, 4173, 8000]);
@@ -356,7 +355,7 @@ export function buildProgramScreens(program, profile, rng, generation) {
       return [browser(rng, [
         { type: 'band', title: org, subtitle: 'Static website using DIV and CSS' },
         { type: 'nav', links: ['Home', 'Features', 'Contact'] },
-        { type: 'image', label: 'visual.svg', height: 300 },
+        { type: 'image', label: 'campus.jpg', height: 300 },
         { type: 'heading', text: 'Welcome', level: 2 },
         { type: 'paragraph', text: pick(rng, BANKS.campusParagraphs) },
         { type: 'paragraph', text: 'This paragraph is styled using internal CSS.' },
