@@ -37,11 +37,16 @@ function escapeHtml(value) {
 function makeDisplayDate(rng) {
   const today = new Date();
   const oneMonthAgo = new Date(today.getFullYear(), today.getMonth() - 1, today.getDate());
-  const offsetDays = Math.floor(rng() * 8);
-  const hour = 8 + Math.floor(rng() * 11);
+  const windowEnd = new Date(oneMonthAgo.getFullYear(), oneMonthAgo.getMonth(), oneMonthAgo.getDate() + 7);
+  const wednesdays = [];
+  for (const cursor = new Date(oneMonthAgo); cursor <= windowEnd; cursor.setDate(cursor.getDate() + 1)) {
+    if (cursor.getDay() === 3) wednesdays.push(new Date(cursor));
+  }
+  const base = wednesdays[Math.floor(rng() * wednesdays.length)];
+  const hour = 11 + Math.floor(rng() * 2);
   const minute = Math.floor(rng() * 60);
   const second = Math.floor(rng() * 60);
-  return new Date(oneMonthAgo.getFullYear(), oneMonthAgo.getMonth(), oneMonthAgo.getDate() + offsetDays, hour, minute, second);
+  return new Date(base.getFullYear(), base.getMonth(), base.getDate(), hour, minute, second);
 }
 
 function makeGeneration(profile) {
