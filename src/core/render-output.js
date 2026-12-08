@@ -293,6 +293,24 @@ function terminal(lines) {
   return { kind: 'terminal', lines };
 }
 
+// Names that can appear in place of "user" inside C:\Users\<name>.
+const PROMPT_USERS = [
+  'Lenovo', 'Asus', 'HP', 'Dell', 'Acer', 'Samsung', 'Sony', 'MSI', 'Toshiba',
+  'Huawei', 'Apple', 'Vaio', 'Avita', 'Walton', 'IdeaPad', 'Student', 'User',
+];
+
+const PROMPT_FOLDERS = ['wt', 'wt-output', 'wt-record'];
+
+function windowsPrompt(rng, profile) {
+  const formNames = [profile.fullName, profile.firstName, ...(profile.students || []).map((student) => student.name)]
+    .filter(Boolean)
+    .map((name) => String(name).trim().split(/\s+/)[0])
+    .filter(Boolean);
+  const user = pick(rng, [...PROMPT_USERS, ...formNames]);
+  const folder = pick(rng, PROMPT_FOLDERS);
+  return `C:\\Users\\${user}\\${folder}>`;
+}
+
 function sampleStudents(profile) {
   // Only students the user entered appear in the output tables.
   return profile.students
@@ -415,14 +433,16 @@ export function buildProgramScreens(program, profile, rng, generation) {
       ], theme, '/index.html')];
     }
     case 7: {
+      const prompt = windowsPrompt(rng, profile);
       return [
         terminal([
-          { text: '$ node index.js', color: '#d7d7d7' },
+          { text: `${prompt} node index.js`, color: '#d7d7d7' },
           { text: 'File opened' },
           { text: profile.fileText.initial },
           { text: profile.fileText.written },
           { text: 'File renamed' },
           { text: `Server running at http://localhost:${port}`, color: '#8ecdf5' },
+          { text: prompt, color: '#d7d7d7' },
         ]),
         browser(rng, [
           { type: 'band', title: org, subtitle: 'Node.js server output' },
@@ -489,8 +509,9 @@ export function buildProgramScreens(program, profile, rng, generation) {
       ], theme, '/')];
     }
     case 13: {
+      const prompt = windowsPrompt(rng, profile);
       return [terminal([
-        { text: '$ node index.js', color: '#d7d7d7' },
+        { text: `${prompt} node index.js`, color: '#d7d7d7' },
         { text: 'Connected to MongoDB' },
         { text: 'Database selected and collections created.' },
         { text: `Collections: ${profile.collectionName}, ${profile.collection2}`, color: '#8ecdf5' },
@@ -498,6 +519,7 @@ export function buildProgramScreens(program, profile, rng, generation) {
         { text: `Collections in ${profile.databaseName} database:` },
         { text: `  - ${profile.collectionName}` },
         { text: `  - ${profile.collection2}` },
+        { text: prompt, color: '#d7d7d7' },
       ])];
     }
     case 14: {
