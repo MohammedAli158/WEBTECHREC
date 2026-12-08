@@ -1,4 +1,42 @@
-import { pick } from './variation.js';
+import { pick, varyText } from './variation.js';
+
+function hasHumanText(value) {
+  const text = String(value || '').trim();
+  return text.length >= 8 && /[A-Za-z]/.test(text) && text.split(/\s+/).length >= 2 && !/PLACEHOLDER_/.test(text);
+}
+
+function varyQuotedStrings(content, rng) {
+  return content.replace(/(["'`])((?:(?!\1)[^\\]|\\.){10,}?)\1/g, (match, quote, value) => {
+    if (!hasHumanText(value)) return match;
+    if (value.includes('\\') || value.includes(quote)) return match;
+    if (quote === '`' && value.includes('${')) return match;
+    if (/https?:|www\.|@|\/|\\|\{|\}|<|>|=|;|\(|\)|^\s*#/.test(value)) return match;
+    return quote + varyText(value, rng) + quote;
+  });
+}
+
+function varyMarkupText(content, rng) {
+  if (typeof DOMParser === 'undefined') return content;
+  try {
+    const doc = new DOMParser().parseFromString(content, 'text/html');
+    const walker = doc.createTreeWalker(doc.body, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    for (const node of nodes) {
+      const parent = node.parentElement;
+      if (!parent) continue;
+      const tag = parent.tagName;
+      if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT' || tag === 'TEXTAREA' || tag === 'OPTION') continue;
+      const value = node.nodeValue;
+      if (!hasHumanText(value)) continue;
+      node.nodeValue = varyText(value, rng);
+    }
+    return '<!DOCTYPE html>\n' + doc.documentElement.outerHTML;
+  } catch {
+    return content;
+  }
+}
+
 
 function slug(value) {
   return String(value || '')
@@ -166,5 +204,12 @@ export function personalizeFile(file, profile, rng, greetings) {
     ];
     for (const [from, to] of swaps) content = content.split(from).join(to);
   }
+
+  // Give every generation different human-readable text inside the source files
+  // while keeping code, tags, keys and structure intact.
+  if (file.extension === '.html') content = varyMarkupText(content, rng);
+  else if (file.extension === '.md') content = varyQuotedStrings(content, rng).split('\n').map((line) => (line.trim().startsWith('```') || /^\s{4,}/.test(line) ? line : (hasHumanText(line) ? varyText(line, rng) : line))).join('\n');
+  else if (['.js', '.jsx', '.ejs'].includes(file.extension)) content = varyQuotedStrings(content, rng);
+
   return content;
 }

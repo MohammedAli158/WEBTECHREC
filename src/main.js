@@ -1,4 +1,4 @@
-import { createSeed, createRng, makeProgramVariation, randomGreeting, randomOutputLabel } from './core/variation.js';
+import { createSeed, createRng, makeProgramVariation, randomGreeting, randomOutputLabel, randomizeProfile } from './core/variation.js';
 import { collectProfile, personalizeFile } from './core/placeholders.js';
 import { makeWordDocument } from './core/generate-docx.js';
 import { makeSourceZip } from './core/generate-zip.js';
@@ -37,6 +37,7 @@ function escapeHtml(value) {
 function makeGeneration(profile) {
   const seed = createSeed();
   const rng = createRng(seed);
+  randomizeProfile(profile, rng);
   let luckyNumber = Math.floor(rng() * 100) + 1;
   // Keep generated sample values distinct within this browser session.
   if (usedLuckyNumbers.size >= 100) {
